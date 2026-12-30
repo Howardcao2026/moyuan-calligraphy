@@ -1,0 +1,3560 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>墨苑 · 中文软笔字帖工坊</title>
+  <style id="dynamicPageStyle">
+    @page {
+      size: 210mm 297mm;
+      margin: 0;
+    }
+  </style>
+  <style>
+    :root {
+      --bg-page: #f4f3f1;
+      --bg-card: rgba(255, 255, 255, 0.88);
+      --bg-subcard: rgba(246, 244, 240, 0.88);
+      --bg-nav: rgba(252, 251, 249, 0.82);
+      --bg-segment: rgba(118, 114, 108, 0.11);
+      --border-subtle: rgba(28, 25, 23, 0.08);
+      --border-strong: rgba(28, 25, 23, 0.15);
+      --text-primary: #1a1816;
+      --text-secondary: #57534e;
+      --text-muted: #78716c;
+      --accent: #9e2a2b;
+      --accent-hover: #7f1f20;
+      --accent-tint: rgba(158, 42, 43, 0.11);
+      --shadow-card: 0 1px 2px rgba(28, 25, 23, 0.04), 0 10px 28px rgba(28, 25, 23, 0.05);
+      --shadow-paper: 0 20px 48px rgba(28, 25, 23, 0.11), 0 2px 8px rgba(28, 25, 23, 0.05);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --text-body: 14px;
+      --text-sm: 13px;
+      --text-heading: 16px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      font-family: var(--font-ui);
+      font-size: var(--text-body);
+      color: var(--text-primary);
+      background: var(--bg-page);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Fixed frosted top bar with 3 centered tabs */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      z-index: 50;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 0 24px;
+      background: var(--bg-nav);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 650;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .nav-tabs {
+      display: inline-grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--bg-segment);
+      padding: 3px;
+      border-radius: 10px;
+      gap: 2px;
+      min-width: 368px;
+    }
+
+    .nav-tab {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-ui);
+      font-size: var(--text-body);
+      font-weight: 500;
+      height: 34px;
+      padding: 0 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .nav-tab:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-tab[aria-selected="true"] {
+      background: #ffffff;
+      color: var(--text-primary);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(28, 25, 23, 0.12);
+    }
+
+    .topbar-right {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Main workspace */
+    .workspace {
+      padding: 86px 24px 72px;
+      min-height: 100vh;
+    }
+
+    .panel {
+      display: none;
+      margin: 0 auto;
+    }
+
+    .panel.is-active {
+      display: block;
+    }
+
+    .panel-narrow {
+      max-width: 760px;
+    }
+
+    .panel-preview {
+      max-width: 980px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      padding: 28px 30px;
+    }
+
+    .group {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .group:first-child {
+      padding-top: 0;
+    }
+
+    .group:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .group-title {
+      margin: 0 0 14px;
+      font-size: var(--text-heading);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .field {
+      margin-bottom: 15px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 12px;
+    }
+
+    .label {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .meta-num {
+      font-size: var(--text-sm);
+      font-weight: 550;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .helper {
+      margin: 6px 0 0;
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    textarea,
+    input[type="text"],
+    input[type="date"],
+    select {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      font-family: var(--font-ui);
+      font-size: var(--text-body);
+      color: var(--text-primary);
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      outline: none;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    textarea:focus,
+    input[type="text"]:focus,
+    input[type="date"]:focus,
+    select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-tint);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 148px;
+      line-height: 1.7;
+    }
+
+    select,
+    input[type="date"] {
+      height: 40px;
+      padding: 0 12px;
+      cursor: pointer;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    /* Sub-selection panel for built-in chapters */
+    .sub-picker {
+      margin-top: 12px;
+      padding: 14px 16px;
+      background: var(--bg-subcard);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+    }
+
+    .sub-picker.is-hidden {
+      display: none;
+    }
+
+    .check-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-inline input {
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    /* Live specimen strip */
+    .specimen-box {
+      margin-top: 12px;
+      padding: 16px 18px 14px;
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .specimen-line {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #1c1917;
+      line-height: 1.45;
+      min-height: 46px;
+      letter-spacing: 0.14em;
+      display: flex;
+      align-items: center;
+    }
+
+    .specimen-note {
+      margin-top: 6px;
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .font-upload {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 13px;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.72);
+      cursor: pointer;
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+      transition: border-color 160ms ease, background-color 160ms ease;
+    }
+
+    .font-upload:hover {
+      border-color: var(--accent);
+      background: #ffffff;
+    }
+
+    .font-upload input {
+      display: none;
+    }
+
+    .font-upload-cta {
+      color: var(--accent);
+      font-weight: 550;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Segmented controls */
+    .segmented {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      background: var(--bg-segment);
+      padding: 3px;
+      border-radius: 9px;
+      gap: 2px;
+      max-width: 100%;
+    }
+
+    .segmented input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .segmented label {
+      text-align: center;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 7px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+      transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .segmented input:checked + label {
+      background: #ffffff;
+      color: var(--text-primary);
+      font-weight: 550;
+      box-shadow: 0 1px 3px rgba(28, 25, 23, 0.12);
+    }
+
+    /* Sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(28, 25, 23, 0.14);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1px solid rgba(28, 25, 23, 0.22);
+      box-shadow: 0 1px 4px rgba(28, 25, 23, 0.22);
+      transition: transform 140ms ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+
+    /* Color swatches */
+    .swatches {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-option {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+    }
+
+    .swatch-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .swatch-dot {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14);
+      transition: transform 140ms ease, box-shadow 140ms ease;
+    }
+
+    .swatch-option input:checked + .swatch-dot {
+      box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--accent);
+      transform: scale(1.06);
+    }
+
+    /* Toggle switches */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 6px 0;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 42px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider-pill {
+      position: absolute;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.18);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 180ms ease;
+    }
+
+    .slider-pill::before {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 2px;
+      top: 2px;
+      background: #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .switch input:checked + .slider-pill {
+      background: var(--accent);
+    }
+
+    .switch input:checked + .slider-pill::before {
+      transform: translateX(18px);
+    }
+
+    /* Buttons & action rows */
+    .action-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .action-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: 1px solid transparent;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: var(--font-ui);
+      font-size: var(--text-body);
+      font-weight: 550;
+      height: 38px;
+      padding: 0 18px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), transform 140ms ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.985);
+    }
+
+    .btn-subtle {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-primary);
+      font-family: var(--font-ui);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      height: 38px;
+      padding: 0 15px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background-color 160ms ease, border-color 160ms ease;
+    }
+
+    .btn-subtle:hover {
+      background: #faf9f7;
+      border-color: rgba(28, 25, 23, 0.28);
+    }
+
+    .link-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-ui);
+      font-size: var(--text-sm);
+      cursor: pointer;
+      padding: 2px 4px;
+      transition: color 140ms ease;
+    }
+
+    .link-btn:hover {
+      color: var(--text-primary);
+    }
+
+    /* Preview bar & sheets */
+    .preview-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+      padding: 14px 18px;
+      background: var(--bg-card);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .preview-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .preview-row + .preview-row {
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .preview-group {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .preview-meta {
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .preview-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pages-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      width: 100%;
+    }
+
+    .sheet-frame {
+      background: #ffffff;
+      box-shadow: var(--shadow-paper);
+      border-radius: 3px;
+      overflow: hidden;
+      line-height: 0;
+      max-width: 100%;
+    }
+
+    .sheet-frame svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Primer (起笔启蒙) interactive theater */
+    .primer-card {
+      margin-bottom: 24px;
+    }
+
+    .stroke-tabs {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .stroke-tab {
+      appearance: none;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--text-secondary);
+      font-family: var(--font-ui);
+      border-radius: 10px;
+      padding: 9px 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, color 160ms ease;
+    }
+
+    .stroke-tab:hover {
+      background: #ffffff;
+      color: var(--text-primary);
+    }
+
+    .stroke-tab[aria-pressed="true"] {
+      background: #ffffff;
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: 0 2px 8px rgba(158, 42, 43, 0.12);
+    }
+
+    .stroke-tab-main {
+      font-size: 16px;
+      font-weight: 650;
+      line-height: 1.2;
+    }
+
+    .stroke-tab-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .stroke-tab[aria-pressed="true"] .stroke-tab-sub {
+      color: var(--accent);
+    }
+
+    .theater-grid {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 26px;
+      align-items: center;
+    }
+
+    .stage-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .stroke-canvas-wrap {
+      width: 244px;
+      height: 244px;
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 6px 20px rgba(28, 25, 23, 0.06);
+    }
+
+    .stroke-canvas-wrap svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .phase-readout {
+      width: 244px;
+      text-align: center;
+      font-size: var(--text-sm);
+      font-weight: 550;
+      color: var(--accent);
+      min-height: 22px;
+    }
+
+    .theater-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stroke-detail-title {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 650;
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
+    }
+
+    .stroke-mnemonic {
+      margin: 0 0 16px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    .step-list {
+      list-style: none;
+      margin: 0 0 16px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-item {
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr);
+      gap: 10px;
+      align-items: baseline;
+      font-size: var(--text-body);
+      line-height: 1.55;
+      color: var(--text-primary);
+    }
+
+    .step-tag {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .tip-line {
+      margin: 0 0 14px;
+      padding: 10px 13px;
+      background: var(--bg-subcard);
+      border-radius: 8px;
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .example-chars {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+    }
+
+    .example-glyphs {
+      font-size: 26px;
+      color: var(--text-primary);
+      letter-spacing: 0.25em;
+      line-height: 1.2;
+    }
+
+    .primer-sheet-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding: 13px 18px;
+      background: var(--bg-card);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Print layer: always output pure sheets cleanly from any tab */
+    @media print {
+      html,
+      body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        min-height: 0 !important;
+      }
+
+      .topbar,
+      #panelInput,
+      #panelPrint,
+      .preview-bar,
+      .primer-card,
+      .primer-sheet-bar {
+        display: none !important;
+      }
+
+      .workspace {
+        padding: 0 !important;
+        margin: 0 !important;
+        min-height: 0 !important;
+      }
+
+      body:not(.print-primer) #panelPrimer {
+        display: none !important;
+      }
+
+      body:not(.print-primer) #panelPreview {
+        display: block !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      body.print-primer #panelPreview {
+        display: none !important;
+      }
+
+      body.print-primer #panelPrimer {
+        display: block !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .pages-stack {
+        display: block !important;
+        gap: 0 !important;
+      }
+
+      .sheet-frame {
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: none !important;
+        width: auto !important;
+        page-break-after: always;
+        break-after: page;
+        overflow: hidden !important;
+      }
+
+      .sheet-frame:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .stroke-tabs {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .theater-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .topbar {
+        grid-template-columns: auto 1fr;
+        padding: 0 14px;
+        gap: 10px;
+      }
+
+      .brand-sub,
+      .topbar-right {
+        display: none;
+      }
+
+      .nav-tabs {
+        min-width: 0;
+        width: 100%;
+      }
+
+      .nav-tab {
+        padding: 0 10px;
+        font-size: var(--text-sm);
+      }
+
+      .workspace {
+        padding: 76px 14px 48px;
+      }
+
+      .card {
+        padding: 20px 18px;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .action-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .action-right {
+        justify-content: flex-end;
+      }
+
+      .sheet-frame {
+        width: 100% !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1 class="brand-title">墨苑</h1>
+      <span class="brand-sub">中文软笔字帖工坊</span>
+    </div>
+
+    <nav class="nav-tabs" role="tablist" aria-label="主功能切换">
+      <button id="tabPrimer" class="nav-tab" role="tab" type="button" aria-selected="false" aria-controls="panelPrimer">起笔启蒙</button>
+      <button id="tabInput" class="nav-tab" role="tab" type="button" aria-selected="true" aria-controls="panelInput">输入</button>
+      <button id="tabPreview" class="nav-tab" role="tab" type="button" aria-selected="false" aria-controls="panelPreview">预览</button>
+      <button id="tabPrint" class="nav-tab" role="tab" type="button" aria-selected="false" aria-controls="panelPrint">打印设置</button>
+    </nav>
+
+    <div id="topbarSpec" class="topbar-right">小楷抄写 · 竖排 · 共 2 页</div>
+  </header>
+
+  <main class="workspace">
+    <!-- TAB 0: 起笔启蒙（动态慢放演示 + 可打印八法启蒙 A4 字帖） -->
+    <section id="panelPrimer" class="panel panel-preview" role="tabpanel" aria-labelledby="tabPrimer">
+      <div class="card primer-card">
+        <div class="field-header" style="margin-bottom: 14px;">
+          <h2 class="group-title" style="margin: 0;">软笔八大基本笔画 · 慢放起笔演示</h2>
+          <span class="helper" style="margin: 0;">红点变大 = 重按顿笔 · 红点变小 = 轻提行笔</span>
+        </div>
+
+        <div id="strokeTabs" class="stroke-tabs" role="group" aria-label="选择基本笔画"></div>
+
+        <div class="theater-grid">
+          <div class="stage-box">
+            <div id="strokeCanvasWrap" class="stroke-canvas-wrap"></div>
+            <div id="phaseReadout" class="phase-readout">① 起笔 · 45° 斜切重按</div>
+            <div class="theater-controls">
+              <button id="btnReplayStroke" type="button" class="btn-subtle" style="height: 34px; padding: 0 12px;">重播演示</button>
+              <div class="segmented" style="width: 126px;" role="radiogroup" aria-label="动画速度">
+                <input type="radio" name="animSpeed" id="speedSlow" value="0.55" checked />
+                <label for="speedSlow">慢速</label>
+                <input type="radio" name="animSpeed" id="speedNormal" value="1" />
+                <label for="speedNormal">标准</label>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 id="strokeTitle" class="stroke-detail-title">横画 · 勒</h3>
+            <p id="strokeMnemonic" class="stroke-mnemonic">口诀：斜切顿 · 微右上 · 顿回锋</p>
+            <ul id="strokeSteps" class="step-list"></ul>
+            <p id="strokeTip" class="tip-line"></p>
+            <div class="example-chars">
+              <span>常用例字</span>
+              <span id="strokeExamples" class="example-glyphs">三 王 正</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="primer-sheet-bar">
+        <div class="preview-meta">可打印 A4 启蒙练习纸（25 mm 米字格 · 含 8 大笔画起笔图解、口诀与 4 级递进练格）</div>
+        <div class="action-right">
+          <button id="btnDownloadPrimerSvg" type="button" class="btn-subtle">导出 SVG</button>
+          <button id="btnPrintPrimer" type="button" class="btn-primary">打印 / 导出八法启蒙页</button>
+        </div>
+      </div>
+
+      <div id="primerSheetContainer" class="pages-stack"></div>
+    </section>
+
+    <!-- TAB 1: 输入 -->
+    <section id="panelInput" class="panel panel-narrow is-active" role="tabpanel" aria-labelledby="tabInput">
+      <div class="card">
+        <div class="group">
+          <h2 class="group-title">练字内容</h2>
+
+          <div class="field">
+            <div class="field-header">
+              <label for="categorySelect" class="label">可选内容</label>
+              <label class="check-inline">
+                <input id="stripPunctToggle" type="checkbox" checked />
+                省略标点（古帖无句读）
+              </label>
+            </div>
+            <select id="categorySelect">
+              <option value="classical" selected>古文经典</option>
+              <option value="bible">和合本圣经经典经文</option>
+              <option value="yong">永字八法基础字</option>
+              <option value="custom">自定义输入</option>
+            </select>
+
+            <div id="piecePicker" class="sub-picker">
+              <div class="field-header">
+                <label for="pieceSelect" class="label">选择篇目</label>
+              </div>
+              <select id="pieceSelect"></select>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-header">
+              <label for="textInput" class="label">中文正文（支持自由粘贴，换行将自然另起新列 / 新行）</label>
+              <button id="btnClearText" type="button" class="link-btn">清空正文</button>
+            </div>
+            <textarea id="textInput" spellcheck="false" placeholder="在此输入或粘贴任意古文、诗词、经文或练字单字..."></textarea>
+            <p id="textStats" class="helper">当前 324 字 · 小楷抄写 · 预计生成 3 页 A4 纵向字帖</p>
+          </div>
+
+          <div class="field grid-2">
+            <div>
+              <div class="field-header">
+                <label for="sheetTitleInput" class="label">字帖标题（页眉左上）</label>
+              </div>
+              <input id="sheetTitleInput" type="text" />
+            </div>
+            <div>
+              <div class="field-header">
+                <label for="sheetSubtitleInput" class="label">出处 / 副标题（页眉左上）</label>
+              </div>
+              <input id="sheetSubtitleInput" type="text" />
+            </div>
+          </div>
+
+          <div class="field grid-2">
+            <div>
+              <div class="field-header">
+                <label for="practiceDateInput" class="label">练习日期（印于页眉右上，留空则印手写横线）</label>
+              </div>
+              <input id="practiceDateInput" type="date" />
+            </div>
+            <div>
+              <div class="field-header">
+                <label for="scribeNameInput" class="label">书写人（印于页眉右上，留空则印落款横线）</label>
+              </div>
+              <input id="scribeNameInput" type="text" placeholder="例如：Howard（留空则打印手写落款线）" />
+            </div>
+          </div>
+        </div>
+
+        <div class="group">
+          <h2 class="group-title">中文软笔书体字库</h2>
+
+          <div class="field">
+            <div class="field-header">
+              <label for="scriptSelect" class="label">选择书体</label>
+              <span id="scriptTagSummary" class="meta-num">软笔正楷</span>
+            </div>
+            <select id="scriptSelect">
+              <option value="kaiti" selected>楷书 · 软笔正楷（Mac 本机 Kaiti SC）</option>
+              <option value="xingkai">行楷 · 软笔行楷（Mac 本机 Xingkai SC）</option>
+              <option value="weibei">魏碑 · 北魏方笔（Mac 本机 Weibei SC）</option>
+              <option value="lishu">隶书 · 汉隶古风（Mac 本机 Libian SC）</option>
+            </select>
+
+            <div class="specimen-box" aria-label="当前书体实时小样">
+              <div id="specimenLine" class="specimen-line">永和九年岁在癸丑暮春之初会于会稽山阴之兰亭</div>
+              <div id="specimenNote" class="specimen-note">正在校准本机书体中心度量…</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="font-upload" for="customFontInput">
+              <span id="customFontLabel">或导入本地名家碑帖字体（.ttf / .otf / .woff2，如欧体、颜体、田英章楷书）</span>
+              <span class="font-upload-cta">选择字体文件</span>
+              <input id="customFontInput" type="file" accept=".ttf,.otf,.woff,.woff2" />
+            </label>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <span class="helper" style="margin: 0;">所有修改实时同步，切换顶部「预览」即可调整小楷/大楷、竖横排与格线。</span>
+          <div class="action-right">
+            <button id="btnGoPreview" type="button" class="btn-primary">查看字帖预览</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 预览 -->
+    <section id="panelPreview" class="panel panel-preview" role="tabpanel" aria-labelledby="tabPreview">
+      <div class="preview-bar">
+        <div class="preview-row">
+          <div class="preview-group">
+            <span class="label">练习模式</span>
+            <div class="segmented" style="width: 210px;" role="radiogroup" aria-label="练习模式">
+              <input type="radio" name="practiceStyle" id="styleSmall" value="small" checked />
+              <label for="styleSmall">小楷抄写</label>
+              <input type="radio" name="practiceStyle" id="styleLarge" value="large" />
+              <label for="styleLarge">大楷临摹</label>
+            </div>
+          </div>
+
+          <div class="preview-group">
+            <span class="label">方向</span>
+            <div class="segmented" style="width: 174px;" role="radiogroup" aria-label="排版方向">
+              <input type="radio" name="direction" id="dirVertical" value="vertical" checked />
+              <label for="dirVertical">竖排右起</label>
+              <input type="radio" name="direction" id="dirHorizontal" value="horizontal" />
+              <label for="dirHorizontal">横排左起</label>
+            </div>
+          </div>
+
+          <div class="preview-group">
+            <span class="label">格线</span>
+            <div class="segmented" style="width: 268px;" role="radiogroup" aria-label="字帖格线样式">
+              <input type="radio" name="gridType" id="gridMi" value="mi" checked />
+              <label for="gridMi">米字格</label>
+              <input type="radio" name="gridType" id="gridTian" value="tian" />
+              <label for="gridTian">田字格</label>
+              <input type="radio" name="gridType" id="gridJiu" value="jiu" />
+              <label for="gridJiu">九宫格</label>
+              <input type="radio" name="gridType" id="gridWusi" value="wusi" />
+              <label for="gridWusi">乌丝栏</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="preview-row">
+          <div class="preview-group">
+            <span class="label">排布</span>
+            <div class="segmented" style="width: 320px;" role="radiogroup" aria-label="字帖排布模式">
+              <input type="radio" name="practiceMode" id="modeTrace" value="trace" checked />
+              <label for="modeTrace">全页描红</label>
+              <input type="radio" name="practiceMode" id="modeAlternate" value="alternate" />
+              <label for="modeAlternate">行列描临</label>
+              <input type="radio" name="practiceMode" id="modeCharAlt" value="char_alt" />
+              <label for="modeCharAlt">逐字描临</label>
+              <input type="radio" name="practiceMode" id="modeBlank" value="blank" />
+              <label for="modeBlank">空白格纸</label>
+            </div>
+          </div>
+
+          <div class="preview-controls">
+            <div class="segmented" style="width: 170px;" role="radiogroup" aria-label="预览缩放">
+              <input type="radio" name="zoomLevel" id="zoom75" value="0.72" />
+              <label for="zoom75">75%</label>
+              <input type="radio" name="zoomLevel" id="zoom100" value="0.92" checked />
+              <label for="zoom100">标准</label>
+              <input type="radio" name="zoomLevel" id="zoom120" value="1.12" />
+              <label for="zoom120">放大</label>
+            </div>
+            <button id="btnPreviewPrint" type="button" class="btn-primary">打印 / 导出 PDF</button>
+          </div>
+        </div>
+
+        <div class="preview-row">
+          <div id="previewMeta" class="preview-meta">A4 纵向（210 × 297 mm） · 小楷抄写（15 mm 方格） · 竖排右起 · 米字格 · 单页 160 格 · 共 3 页</div>
+        </div>
+      </div>
+
+      <div id="pagesContainer" class="pages-stack"></div>
+    </section>
+
+    <!-- TAB 3: 打印设置（精简四项） -->
+    <section id="panelPrint" class="panel panel-narrow" role="tabpanel" aria-labelledby="tabPrint">
+      <div class="card">
+        <div class="group">
+          <h2 class="group-title">纸张规格与左右页边距</h2>
+          <div class="field grid-2">
+            <div>
+              <div class="field-header">
+                <label for="paperSelect" class="label">纸张规格</label>
+              </div>
+              <select id="paperSelect">
+                <option value="a4_p" selected>A4 纵向（210 × 297 mm）</option>
+                <option value="a4_l">A4 横向（297 × 210 mm，宽幅长卷抄经）</option>
+                <option value="b5_p">B5 纵向（176 × 250 mm，精致小楷抄经本）</option>
+              </select>
+            </div>
+            <div>
+              <div class="field-header">
+                <label for="marginInput" class="label">左右页边距</label>
+                <span id="marginVal" class="meta-num">18 mm</span>
+              </div>
+              <input id="marginInput" type="range" min="12" max="28" step="1" value="18" />
+            </div>
+          </div>
+        </div>
+
+        <div class="group">
+          <h2 class="group-title">印刷色彩</h2>
+          <div class="field">
+            <div class="field-header">
+              <span class="label">格线配色</span>
+            </div>
+            <div class="swatches" role="radiogroup" aria-label="格线配色">
+              <label class="swatch-option">
+                <input type="radio" name="gridPalette" value="vermilion" checked />
+                <span class="swatch-dot" style="background: #c85a48;"></span>
+                经典朱红
+              </label>
+              <label class="swatch-option">
+                <input type="radio" name="gridPalette" value="inkgray" />
+                <span class="swatch-dot" style="background: #8a8f98;"></span>
+                宣纸墨灰
+              </label>
+              <label class="swatch-option">
+                <input type="radio" name="gridPalette" value="celadon" />
+                <span class="swatch-dot" style="background: #6d9680;"></span>
+                青瓷松烟
+              </label>
+              <label class="swatch-option">
+                <input type="radio" name="gridPalette" value="indigo" />
+                <span class="swatch-dot" style="background: #5b84b1;"></span>
+                绀青靛蓝
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-header">
+              <label for="traceOpacityInput" class="label">描红墨色深浅</label>
+              <span id="traceOpacityVal" class="meta-num">26%</span>
+            </div>
+            <input id="traceOpacityInput" type="range" min="10" max="75" step="1" value="26" />
+            <p class="helper">秀丽笔或小楷黑墨直接描红建议 22%–30%；仅对照临摹可调深至 55% 以上。</p>
+          </div>
+        </div>
+
+        <div class="group">
+          <h2 class="group-title">页眉与光学微调</h2>
+          <div class="field">
+            <div class="toggle-row">
+              <label for="showHeaderToggle" class="label">打印页眉（标题、日期、书写人）与规格脚标</label>
+              <label class="switch">
+                <input id="showHeaderToggle" type="checkbox" checked />
+                <span class="slider-pill"></span>
+              </label>
+            </div>
+            <div class="toggle-row">
+              <label for="showTintToggle" class="label">方格极淡宣纸底纹</label>
+              <label class="switch">
+                <input id="showTintToggle" type="checkbox" checked />
+                <span class="slider-pill"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field grid-2" style="margin-top: 12px;">
+            <div>
+              <div class="field-header">
+                <label for="glyphRatioInput" class="label">字形占格比例</label>
+                <span id="glyphRatioVal" class="meta-num">78%</span>
+              </div>
+              <input id="glyphRatioInput" type="range" min="60" max="92" step="1" value="78" />
+            </div>
+            <div>
+              <div class="field-header">
+                <label for="yOffsetInput" class="label">垂直居中微调</label>
+                <span id="yOffsetVal" class="meta-num">0.0 mm</span>
+              </div>
+              <input id="yOffsetInput" type="range" min="-2.0" max="2.0" step="0.1" value="0" />
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-header">
+              <label for="laneGapInput" class="label">列距 / 行距微调</label>
+              <span id="laneGapVal" class="meta-num">2.5 mm</span>
+            </div>
+            <input id="laneGapInput" type="range" min="0" max="6.0" step="0.5" value="2.5" />
+          </div>
+        </div>
+
+        <div class="action-row">
+          <div>
+            <div id="printSummary" class="meta-num">A4 纵向 · 小楷抄写 · 共 3 页 · 单页 160 格</div>
+            <p class="helper" style="margin-top: 3px;">打印弹窗请选择「缩放 100% / 无边距」并勾选「背景图形」，建议用 100g 以上熟宣打印纸或道林纸。</p>
+          </div>
+          <div class="action-right">
+            <button id="btnDownloadSvg" type="button" class="btn-subtle">导出 SVG</button>
+            <button id="btnPrintNow" type="button" class="btn-primary">立即打印 / 导出 PDF</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const SVG_NS = "http://www.w3.org/2000/svg";
+
+      const PAPERS = {
+        a4_p: { label: "A4 纵向", w: 210, h: 297 },
+        a4_l: { label: "A4 横向", w: 297, h: 210 },
+        b5_p: { label: "B5 纵向", w: 176, h: 250 }
+      };
+
+      const LIBRARY = {
+        classical: [
+          {
+            id: "lanting",
+            name: "王羲之 · 《兰亭集序》（全篇 324 字）",
+            title: "兰亭集序",
+            subtitle: "东晋 · 王羲之 · 小楷临习本",
+            text:
+              "永和九年，岁在癸丑，暮春之初，会于会稽山阴之兰亭，修禊事也。群贤毕至，少长咸集。此地有崇山峻岭，茂林修竹，又有清流激湍，映带左右，引以为流觞曲水，列坐其次。虽无丝竹管弦之盛，一觞一咏，亦足以畅叙幽情。\n" +
+              "是日也，天朗气清，惠风和畅，仰观宇宙之大，俯察品类之盛，所以游目骋怀，足以极视听之乐，信可乐也。\n" +
+              "夫人之相与，俯仰一世。或取诸怀抱，悟言一室之内；或因寄所托，放浪形骸之外。虽趣舍万殊，静躁不同，当其欣于所遇，暂得于己，快然自足，不知老之将至。及其所之既倦，情随事迁，感慨系之矣。向之所欣，俯仰之间，已为陈迹，犹不能不以之兴怀。况修短随化，终期于尽。古人云：“死生亦大矣。”岂不痛哉！\n" +
+              "每览昔人兴感之由，若合一契，未尝不临文嗟悼，不能喻之于怀。固知一死生为虚诞，齐彭殇为妄作。后之视今，亦犹今之视昔，悲夫！故列叙时人，录其所述，虽世殊事异，所以兴怀，其致一也。后之览者，亦将有感于斯文。"
+          },
+          {
+            id: "yueyang",
+            name: "范仲淹 · 《岳阳楼记》（全篇 368 字）",
+            title: "岳阳楼记",
+            subtitle: "北宋 · 范仲淹",
+            text:
+              "庆历四年春，滕子京谪守巴陵郡。越明年，政通人和，百废具兴，乃重修岳阳楼，增其旧制，刻唐贤今人诗赋于其上，属予作文以记之。\n" +
+              "予观夫巴陵胜状，在洞庭一湖。衔远山，吞长江，浩浩汤汤，横无际涯，朝晖夕阴，气象万千，此则岳阳楼之大观也，前人之述备矣。然则北通巫峡，南极潇湘，迁客骚人，多会于此，览物之情，得无异乎？\n" +
+              "若夫霪雨霏霏，连月不开，阴风怒号，浊浪排空，日星隐耀，山岳潜形，商旅不行，樯倾楫摧，薄暮冥冥，虎啸猿啼。登斯楼也，则有去国怀乡，忧谗畏讥，满目萧然，感极而悲者矣。\n" +
+              "至若春和景明，波澜不惊，上下天光，一碧万顷，沙鸥翔集，锦鳞游泳，岸芷汀兰，郁郁青青。而或长烟一空，皓月千里，浮光跃金，静影沉璧，渔歌互答，此乐何极！登斯楼也，则有心旷神怡，宠辱偕忘，把酒临风，其喜洋洋者矣。\n" +
+              "嗟夫！予尝求古仁人之心，或异二者之为，何哉？不以物喜，不以己悲，居庙堂之高则忧其民，处江湖之远则忧其君。是进亦忧，退亦忧。然则何时而乐耶？其必曰“先天下之忧而忧，后天下之乐而乐”乎！噫！微斯人，吾谁与归？时六年九月十五日。"
+          },
+          {
+            id: "loushi_ailian",
+            name: "刘禹锡《陋室铭》与周敦颐《爱莲说》（合篇）",
+            title: "陋室铭 · 爱莲说",
+            subtitle: "唐 · 刘禹锡 / 宋 · 周敦颐",
+            text:
+              "山不在高，有仙则名。水不在深，有龙则灵。斯是陋室，惟吾德馨。苔痕上阶绿，草色入帘青。谈笑有鸿儒，往来无白丁。可以调素琴，阅金经。无丝竹之乱耳，无案牍之劳形。南阳诸葛庐，西蜀子云亭。孔子云：何陋之有？\n" +
+              "水陆草木之花，可爱者甚蕃。晋陶渊明独爱菊。自李唐来，世人盛爱牡丹。予独爱莲之出淤泥而不染，濯清涟而不妖，中通外直，不蔓不枝，香远益清，亭亭净植，可远观而不可亵玩焉。予谓菊，花之隐逸者也；牡丹，花之富贵者也；莲，花之君子者也。噫！菊之爱，陶后鲜有闻。莲之爱，同予者何人？牡丹之爱，宜乎众矣。"
+          },
+          {
+            id: "qianziwen",
+            name: "周兴嗣 · 《千字文》（开篇百廿八字）",
+            title: "千字文节录",
+            subtitle: "南朝梁 · 周兴嗣",
+            text:
+              "天地玄黄，宇宙洪荒。日月盈昃，辰宿列张。\n" +
+              "寒来暑往，秋收冬藏。闰余成岁，律吕调阳。\n" +
+              "云腾致雨，露结为霜。金生丽水，玉出昆冈。\n" +
+              "剑号巨阙，珠称夜光。果珍李柰，菜重芥姜。\n" +
+              "海咸河淡，鳞潜羽翔。龙师火帝，鸟官人皇。\n" +
+              "始制文字，乃服衣裳。推位让国，有虞陶唐。"
+          }
+        ],
+        bible: [
+          {
+            id: "psalm23",
+            name: "《诗篇》第 23 篇 · 耶和华是我的牧者",
+            title: "诗篇第二十三篇",
+            subtitle: "圣经和合本 · 大卫的诗",
+            text:
+              "耶和华是我的牧者，我必不致缺乏。\n" +
+              "他使我躺卧在青草地上，领我在可安歇的水边。\n" +
+              "他使我的灵魂苏醒，为自己的名引导我走义路。\n" +
+              "我虽然行过死荫的幽谷，也不怕遭害，因为你与我同在；你的杖，你的竿，都安慰我。\n" +
+              "在我敌人面前，你为我摆设筵席；你用油膏了我的头，使我的福杯满溢。\n" +
+              "我一生一世必有恩惠慈爱随着我；我且要住在耶和华的殿中，直到永远。"
+          },
+          {
+            id: "psalm1_121",
+            name: "《诗篇》第 1 篇与第 121 篇 · 有福之人与上行之诗",
+            title: "诗篇第一篇 · 第一百二十一篇",
+            subtitle: "圣经和合本",
+            text:
+              "不从恶人的计谋，不站罪人的道路，不坐亵慢人的座位，惟喜爱耶和华的律法，昼夜思想，这人便为有福！他要像一棵树栽在溪水旁，按时候结果子，叶子也不枯干。凡他所做的尽都顺利。恶人并不是这样，乃像糠秕被风吹散。因此，当审判的时候恶人必站立不住；罪人在义人的会中也是如此。因为耶和华知道义人的道路；恶人的道路却必灭亡。\n" +
+              "我要向山举目；我的帮助从何而来？我的帮助从造天地的耶和华而来。他必不叫你的脚摇动，保护你的必不打盹！保护以色列的，也不打盹，也不睡觉。保护你的是耶和华，耶和华在你右边荫庇你。白日，太阳必不伤你；夜间，月亮必不害你。耶和华要保护你，免受一切的灾害；他要保护你的性命。你出你入，耶和华要保护你，从今时直到永远。"
+          },
+          {
+            id: "cor13",
+            name: "《哥林多前书》第 13 章 4–8 节 · 爱的颂歌",
+            title: "哥林多前书第十三章",
+            subtitle: "圣经和合本 · 第 4 至 8 节",
+            text:
+              "爱是恒久忍耐，又有恩慈；爱是不嫉妒；爱是不自夸，不张狂，不做害羞的事，不求自己的益处，不轻易发怒，不计算人的恶，不喜欢不义，只喜欢真理；凡事包容，凡事相信，凡事盼望，凡事忍耐。爱是永不止息。先知讲道之能终必归于无有；说方言之能终必停止；知识也终必归于无有。"
+          },
+          {
+            id: "matt5",
+            name: "《马太福音》第 5 章 3–10 节 · 登山宝训八福",
+            title: "登山宝训 · 八福",
+            subtitle: "圣经和合本 · 马太福音第五章",
+            text:
+              "虚心的人有福了！因为天国是他们的。\n" +
+              "哀恸的人有福了！因为他们必得安慰。\n" +
+              "温柔的人有福了！因为他们必承受地土。\n" +
+              "饥渴慕义的人有福了！因为他们必得饱足。\n" +
+              "怜恤人的人有福了！因为他们必蒙怜恤。\n" +
+              "清心的人有福了！因为他们必得见神。\n" +
+              "使人和睦的人有福了！因为他们必称为神的儿子。\n" +
+              "为义受逼迫的人有福了！因为天国是他们的。"
+          },
+          {
+            id: "prov3",
+            name: "《箴言》第 3 章 5–6 节 · 专心仰赖耶和华",
+            title: "箴言第三章",
+            subtitle: "圣经和合本 · 第 5 至 6 节",
+            text:
+              "你要专心仰赖耶和华，不可倚靠自己的聪明，在你一切所行的事上都要认定他，他必指引你的路。\n" +
+              "你要专心仰赖耶和华，不可倚靠自己的聪明，在你一切所行的事上都要认定他，他必指引你的路。"
+          },
+          {
+            id: "rom8",
+            name: "《罗马书》第 8 章 28–39 节 · 得胜有余的爱",
+            title: "罗马书第八章",
+            subtitle: "圣经和合本 · 第 28 至 39 节",
+            text:
+              "我们晓得万事都互相效力，叫爱神的人得益处，就是按他旨意被召的人。因为他预先所知道的人，就预先定下效法他儿子的模样，使他儿子在许多弟兄中作长子。预先所定下的人又召他们来；所召来的人又称他们为义；所称为义的人又叫他们得荣耀。既是这样，还有什么说的呢？神若帮助我们，谁能敌挡我们呢？神既不爱惜自己的儿子，为我们众人舍了，岂不也把万物和他一同白白地赐给我们吗？谁能控告神所拣选的人呢？有神称他们为义了。谁能定他们的罪呢？有基督耶稣已经死了，而且从死里复活，现今在神的右边，也替我们祈求。谁能使我们与基督的爱隔绝呢？难道是患难吗？是困苦吗？是逼迫吗？是饥饿吗？是赤身露体吗？是危险吗？是刀剑吗？然而，靠着爱我们的主，在这一切的事上已经得胜有余了。因为我深信无论是死，是生，是天使，是掌权的，是有能的，是现在的事，是将来的事，是高处的，是低处的，是别的受造之物，都不能叫我们与神的爱隔绝；这爱是在我们的主基督耶稣里的。"
+          }
+        ],
+        yong: [
+          {
+            id: "yong_eight",
+            name: "永字八法核心例字（侧勒努趯策掠啄磔）",
+            title: "永字八法基础字",
+            subtitle: "点横竖钩挑撇短撇捺 · 软笔基本功",
+            text:
+              "永永永永永永永永\n" +
+              "主玉方文言心下不\n" +
+              "一二三王土正上止\n" +
+              "十中千干平川引申\n" +
+              "于东水小才手民心\n" +
+              "江河海清打提把持\n" +
+              "人月大夫友左在有\n" +
+              "天木禾来之远道通"
+          },
+          {
+            id: "yong_structure",
+            name: "楷书间架结构经典百字（独体 / 左右 / 上下 / 包围）",
+            title: "楷书间架结构基础字",
+            subtitle: "独体 · 左右 · 上下 · 包围结构专练",
+            text:
+              "山水日月木火土金石田目口手足耳心\n" +
+              "明林仁休清江河海松柏枝叶信德福禄\n" +
+              "思念忠孝安宁家室春景早星古吉喜善\n" +
+              "国园同周风云问间远近道通建廷延建"
+          },
+          {
+            id: "yong_radicals",
+            name: "常用偏旁部首专项训练",
+            title: "软笔常用偏旁专练",
+            subtitle: "单人 · 三点水 · 木字 · 宝盖 · 走之",
+            text:
+              "仁仕仙代仪仲传休体作位佑信修保俊\n" +
+              "江河法泽清渊源流深淡温润满溪静澜\n" +
+              "本末朱朴松柏林枝果树桂桐梅梁楷模\n" +
+              "守安宋完宏宗官定宜宝实宣室家容宽\n" +
+              "边达近返还进远连追送通造逢道遇遥"
+          }
+        ]
+      };
+
+      const SCRIPTS = {
+        kaiti: {
+          label: "楷书 · 软笔正楷",
+          shortTag: "软笔正楷",
+          fontFamily: "'Kaiti SC', 'STKaiti', 'BiauKaiTC', 'KaiTi', serif",
+          checkFont: "Kaiti SC",
+          activeNote: "已启用 Mac 本机正统软笔楷书 Kaiti SC（结构端正匀称，最适合小楷/秀丽笔抄经）",
+          fallbackNote: "已回退至系统楷体；您也可导入本地名家楷书字库"
+        },
+        xingkai: {
+          label: "行楷 · 软笔行楷",
+          shortTag: "软笔行楷",
+          fontFamily: "'Xingkai SC', 'STXingkai', 'Kaiti SC', cursive",
+          checkFont: "Xingkai SC",
+          activeNote: "已启用 Mac 本机软笔行楷 Xingkai SC（牵丝映带流畅洒脱，秀丽笔行楷首选）",
+          fallbackNote: "未检测到本机 Xingkai SC，已回退至楷书"
+        },
+        weibei: {
+          label: "魏碑 · 北魏方笔",
+          shortTag: "北魏方笔",
+          fontFamily: "'Weibei SC', 'Kaiti SC', serif",
+          checkFont: "Weibei SC",
+          activeNote: "已启用 Mac 本机北魏碑体 Weibei SC（方折峻利、骨力雄强）",
+          fallbackNote: "未检测到本机 Weibei SC，已回退至楷书"
+        },
+        lishu: {
+          label: "隶书 · 汉隶古风",
+          shortTag: "汉隶古风",
+          fontFamily: "'Libian SC', 'Baoli SC', 'LiSu', serif",
+          checkFont: "Libian SC",
+          activeNote: "已启用 Mac 本机汉隶字库 Libian SC（蚕头燕尾、古朴宽博）",
+          fallbackNote: "未检测到本机 Libian SC，已回退至系统隶书/楷书"
+        }
+      };
+
+      const PALETTES = {
+        vermilion: {
+          main: "#c85a48",
+          inner: "#dfa296",
+          tint: "rgba(200, 90, 72, 0.032)",
+          ink: "#1c1917",
+          header: "#7f2319"
+        },
+        inkgray: {
+          main: "#848a94",
+          inner: "#b9bec7",
+          tint: "rgba(132, 138, 148, 0.035)",
+          ink: "#18191c",
+          header: "#2f333b"
+        },
+        celadon: {
+          main: "#69947d",
+          inner: "#a5c3b2",
+          tint: "rgba(105, 148, 125, 0.04)",
+          ink: "#1a241f",
+          header: "#2e5240"
+        },
+        indigo: {
+          main: "#5b84b1",
+          inner: "#9db9d6",
+          tint: "rgba(91, 132, 177, 0.04)",
+          ink: "#1a2230",
+          header: "#234066"
+        }
+      };
+
+      function getTodayISO() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      }
+
+      const state = {
+        activeTab: "input",
+        category: "classical", // classical | bible | yong | custom
+        pieceId: "lanting",
+        stripPunct: true,
+        text: LIBRARY.classical[0].text,
+        sheetTitle: LIBRARY.classical[0].title,
+        sheetSubtitle: LIBRARY.classical[0].subtitle,
+        practiceDate: getTodayISO(),
+        scribeName: "",
+        scriptKey: "kaiti",
+        customFontName: null,
+        practiceStyle: "small", // small (15mm 小楷抄写) | large (34mm 大楷临摹)
+        direction: "vertical", // vertical (竖排右起) | horizontal (横排左起)
+        gridType: "mi", // mi | tian | jiu | wusi
+        practiceMode: "trace", // trace | alternate | char_alt | blank
+        paperKey: "a4_p",
+        marginXMm: 18,
+        paletteKey: "vermilion",
+        traceOpacity: 0.26,
+        showHeader: true,
+        showTint: true,
+        glyphRatioPct: 78,
+        yOffsetMm: 0,
+        laneGapMm: 2.5,
+        zoom: 0.92
+      };
+
+      const el = {
+        dynamicPageStyle: document.getElementById("dynamicPageStyle"),
+        topbarSpec: document.getElementById("topbarSpec"),
+        tabs: {
+          primer: document.getElementById("tabPrimer"),
+          input: document.getElementById("tabInput"),
+          preview: document.getElementById("tabPreview"),
+          print: document.getElementById("tabPrint")
+        },
+        panels: {
+          primer: document.getElementById("panelPrimer"),
+          input: document.getElementById("panelInput"),
+          preview: document.getElementById("panelPreview"),
+          print: document.getElementById("panelPrint")
+        },
+        strokeTabs: document.getElementById("strokeTabs"),
+        strokeCanvasWrap: document.getElementById("strokeCanvasWrap"),
+        phaseReadout: document.getElementById("phaseReadout"),
+        btnReplayStroke: document.getElementById("btnReplayStroke"),
+        strokeTitle: document.getElementById("strokeTitle"),
+        strokeMnemonic: document.getElementById("strokeMnemonic"),
+        strokeSteps: document.getElementById("strokeSteps"),
+        strokeTip: document.getElementById("strokeTip"),
+        strokeExamples: document.getElementById("strokeExamples"),
+        primerSheetContainer: document.getElementById("primerSheetContainer"),
+        btnDownloadPrimerSvg: document.getElementById("btnDownloadPrimerSvg"),
+        btnPrintPrimer: document.getElementById("btnPrintPrimer"),
+        categorySelect: document.getElementById("categorySelect"),
+        stripPunctToggle: document.getElementById("stripPunctToggle"),
+        piecePicker: document.getElementById("piecePicker"),
+        pieceSelect: document.getElementById("pieceSelect"),
+        textInput: document.getElementById("textInput"),
+        btnClearText: document.getElementById("btnClearText"),
+        textStats: document.getElementById("textStats"),
+        sheetTitleInput: document.getElementById("sheetTitleInput"),
+        sheetSubtitleInput: document.getElementById("sheetSubtitleInput"),
+        practiceDateInput: document.getElementById("practiceDateInput"),
+        scribeNameInput: document.getElementById("scribeNameInput"),
+        scriptSelect: document.getElementById("scriptSelect"),
+        scriptTagSummary: document.getElementById("scriptTagSummary"),
+        specimenLine: document.getElementById("specimenLine"),
+        specimenNote: document.getElementById("specimenNote"),
+        customFontInput: document.getElementById("customFontInput"),
+        customFontLabel: document.getElementById("customFontLabel"),
+        btnGoPreview: document.getElementById("btnGoPreview"),
+        previewMeta: document.getElementById("previewMeta"),
+        pagesContainer: document.getElementById("pagesContainer"),
+        btnPreviewPrint: document.getElementById("btnPreviewPrint"),
+        paperSelect: document.getElementById("paperSelect"),
+        marginInput: document.getElementById("marginInput"),
+        marginVal: document.getElementById("marginVal"),
+        traceOpacityInput: document.getElementById("traceOpacityInput"),
+        traceOpacityVal: document.getElementById("traceOpacityVal"),
+        showHeaderToggle: document.getElementById("showHeaderToggle"),
+        showTintToggle: document.getElementById("showTintToggle"),
+        glyphRatioInput: document.getElementById("glyphRatioInput"),
+        glyphRatioVal: document.getElementById("glyphRatioVal"),
+        yOffsetInput: document.getElementById("yOffsetInput"),
+        yOffsetVal: document.getElementById("yOffsetVal"),
+        laneGapInput: document.getElementById("laneGapInput"),
+        laneGapVal: document.getElementById("laneGapVal"),
+        printSummary: document.getElementById("printSummary"),
+        btnDownloadSvg: document.getElementById("btnDownloadSvg"),
+        btnPrintNow: document.getElementById("btnPrintNow")
+      };
+
+      const measureCanvas = document.createElement("canvas");
+      const measureCtx = measureCanvas.getContext("2d");
+
+      function switchTab(tabKey) {
+        state.activeTab = tabKey;
+        document.body.classList.toggle("print-primer", tabKey === "primer");
+        for (const key of ["primer", "input", "preview", "print"]) {
+          const active = key === tabKey;
+          el.tabs[key].setAttribute("aria-selected", String(active));
+          el.panels[key].classList.toggle("is-active", active);
+        }
+        if (tabKey === "primer") {
+          renderActiveStrokeStage();
+          renderPrimerSheet();
+          startStrokeAnimation();
+        } else {
+          stopStrokeAnimation();
+        }
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+
+      function getActiveFontFamily() {
+        if (state.scriptKey === "custom" && state.customFontName) {
+          return `'${state.customFontName}', 'Kaiti SC', serif`;
+        }
+        return SCRIPTS[state.scriptKey].fontFamily;
+      }
+
+      function getActiveScriptLabel() {
+        if (state.scriptKey === "custom" && state.customFontName) {
+          return `自定义 · ${state.customFontName}`;
+        }
+        return SCRIPTS[state.scriptKey].label;
+      }
+
+      function isFontAvailable(fontName) {
+        // CJK glyphs share uniform 1em advance width across fonts, so compare rendered pixels on a tiny canvas
+        const c = document.createElement("canvas");
+        c.width = 48;
+        c.height = 48;
+        const ctx = c.getContext("2d", { willReadFrequently: true });
+        const drawProbe = (fontSpec) => {
+          ctx.clearRect(0, 0, 48, 48);
+          ctx.fillStyle = "#000000";
+          ctx.font = fontSpec;
+          ctx.textBaseline = "middle";
+          ctx.textAlign = "center";
+          ctx.fillText("永", 24, 24);
+          return ctx.getImageData(0, 0, 48, 48).data;
+        };
+        const base = drawProbe("36px sans-serif");
+        const target = drawProbe(`36px '${fontName}', sans-serif`);
+        let diff = 0;
+        for (let i = 3; i < base.length; i += 4) {
+          if (Math.abs(base[i] - target[i]) > 20) diff++;
+        }
+        return diff > 15;
+      }
+
+      // Compute exact optical vertical center ratio for CJK glyphs in active font
+      function calibrateCjkBaselineShift(fontFamily) {
+        const refSize = 200;
+        measureCtx.font = `${refSize}px ${fontFamily}`;
+        measureCtx.textBaseline = "alphabetic";
+        const chars = ["永", "国", "中", "正"];
+        let shiftSum = 0;
+        let count = 0;
+        for (const ch of chars) {
+          const m = measureCtx.measureText(ch);
+          if (typeof m.actualBoundingBoxAscent === "number" && typeof m.actualBoundingBoxDescent === "number") {
+            // Distance from alphabetic baseline to visual vertical center (positive = above baseline)
+            shiftSum += (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2 / refSize;
+            count++;
+          }
+        }
+        return count > 0 ? shiftSum / count : 0.36;
+      }
+
+      const PUNCT_RE = /[，。、！？；：“”‘’（）《》〈〉【】「」『』—…·.,!?;:'"()\[\]{}\-]/g;
+      const IS_PUNCT_CHAR = /^[，。、！？；：“”‘’（）《》〈〉【】「」『』—…·.,!?;:'"()\[\]{}\-]$/;
+
+      // Parse text into paragraphs of individual characters (respecting stripPunct)
+      function parseParagraphs(rawText) {
+        const rawLines = (rawText || "").replace(/\r\n/g, "\n").split("\n");
+        const paragraphs = [];
+        for (const line of rawLines) {
+          let clean = line.replace(/[\s\u3000]+/g, "");
+          if (state.stripPunct) {
+            clean = clean.replace(PUNCT_RE, "");
+          }
+          if (clean.length > 0) {
+            paragraphs.push(Array.from(clean));
+          }
+        }
+        return paragraphs;
+      }
+
+      function populatePieces(category) {
+        const list = LIBRARY[category];
+        if (!list) {
+          el.piecePicker.classList.add("is-hidden");
+          return;
+        }
+        el.piecePicker.classList.remove("is-hidden");
+        el.pieceSelect.innerHTML = "";
+        for (const item of list) {
+          const opt = document.createElement("option");
+          opt.value = item.id;
+          opt.textContent = item.name;
+          el.pieceSelect.appendChild(opt);
+        }
+        const matched = list.find((it) => it.id === state.pieceId) || list[0];
+        state.pieceId = matched.id;
+        el.pieceSelect.value = matched.id;
+        state.text = matched.text;
+        state.sheetTitle = matched.title;
+        state.sheetSubtitle = matched.subtitle;
+      }
+
+      function applyPracticeStyleDefaults() {
+        if (state.practiceStyle === "large") {
+          state.laneGapMm = 4.0;
+        } else {
+          state.laneGapMm = state.gridType === "wusi" ? 0 : 2.5;
+        }
+      }
+
+      function createSvgEl(tag, attrs = {}) {
+        const node = document.createElementNS(SVG_NS, tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          node.setAttribute(k, String(v));
+        }
+        return node;
+      }
+
+      function updateSpecimenUI(fontFamily) {
+        const paras = parseParagraphs(state.text);
+        const sampleStr = paras.length > 0 ? paras[0].slice(0, 18).join("") : "永和九年岁在癸丑暮春之初";
+        el.specimenLine.textContent = sampleStr;
+        el.specimenLine.style.fontFamily = fontFamily;
+        el.specimenLine.style.fontSize = "28px";
+
+        if (state.scriptKey === "custom" && state.customFontName) {
+          el.scriptTagSummary.textContent = state.customFontName;
+          el.specimenNote.textContent = `已加载本地碑帖字体「${state.customFontName}」 · 自动计算字形几何重心居中`;
+          return;
+        }
+        const cfg = SCRIPTS[state.scriptKey];
+        el.scriptTagSummary.textContent = cfg.shortTag;
+        const ok = isFontAvailable(cfg.checkFont);
+        el.specimenNote.textContent = ok ? cfg.activeNote : cfg.fallbackNote;
+      }
+
+      function drawHeaderRightMeta(svg, contentRight, palette) {
+        const uiFont = "-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif";
+        const lineW = 26;
+        const dateVal = (state.practiceDate || "").trim();
+        const scribeVal = (state.scribeName || "").trim();
+
+        if (dateVal) {
+          const dt = createSvgEl("text", {
+            x: contentRight,
+            y: 19.2,
+            fill: "#57534e",
+            "font-family": uiFont,
+            "font-size": 2.85,
+            "text-anchor": "end"
+          });
+          dt.textContent = `日期：${dateVal}`;
+          svg.appendChild(dt);
+        } else {
+          const dtLabel = createSvgEl("text", {
+            x: contentRight - lineW - 1.5,
+            y: 19.2,
+            fill: "#78716c",
+            "font-family": uiFont,
+            "font-size": 2.75,
+            "text-anchor": "end"
+          });
+          dtLabel.textContent = "日期：";
+          svg.appendChild(dtLabel);
+          svg.appendChild(
+            createSvgEl("line", {
+              x1: contentRight - lineW,
+              y1: 19.5,
+              x2: contentRight,
+              y2: 19.5,
+              stroke: palette.inner,
+              "stroke-width": 0.26
+            })
+          );
+        }
+
+        if (scribeVal) {
+          const sc = createSvgEl("text", {
+            x: contentRight,
+            y: 25.4,
+            fill: "#57534e",
+            "font-family": uiFont,
+            "font-size": 2.85,
+            "text-anchor": "end"
+          });
+          sc.textContent = `书写人：${scribeVal}`;
+          svg.appendChild(sc);
+        } else {
+          const scLabel = createSvgEl("text", {
+            x: contentRight - lineW - 1.5,
+            y: 25.4,
+            fill: "#78716c",
+            "font-family": uiFont,
+            "font-size": 2.75,
+            "text-anchor": "end"
+          });
+          scLabel.textContent = "书写人：";
+          svg.appendChild(scLabel);
+          svg.appendChild(
+            createSvgEl("line", {
+              x1: contentRight - lineW,
+              y1: 25.7,
+              x2: contentRight,
+              y2: 25.7,
+              stroke: palette.inner,
+              "stroke-width": 0.26
+            })
+          );
+        }
+      }
+
+      // Draw a single square calligraphy grid cell
+      function drawCellGrid(parent, x, y, size, palette) {
+        if (state.showTint) {
+          parent.appendChild(
+            createSvgEl("rect", {
+              x: x.toFixed(2),
+              y: y.toFixed(2),
+              width: size.toFixed(2),
+              height: size.toFixed(2),
+              fill: palette.tint
+            })
+          );
+        }
+
+        const midX = x + size / 2;
+        const midY = y + size / 2;
+
+        if (state.gridType === "wusi") {
+          // 乌丝栏：传统书画界格，竖排仅画左右竖界线，横排仅画上下横界线
+          if (state.direction === "vertical") {
+            parent.appendChild(
+              createSvgEl("line", {
+                x1: x.toFixed(2),
+                y1: y.toFixed(2),
+                x2: x.toFixed(2),
+                y2: (y + size).toFixed(2),
+                stroke: palette.main,
+                "stroke-width": 0.26
+              })
+            );
+            parent.appendChild(
+              createSvgEl("line", {
+                x1: (x + size).toFixed(2),
+                y1: y.toFixed(2),
+                x2: (x + size).toFixed(2),
+                y2: (y + size).toFixed(2),
+                stroke: palette.main,
+                "stroke-width": 0.26
+              })
+            );
+          } else {
+            parent.appendChild(
+              createSvgEl("line", {
+                x1: x.toFixed(2),
+                y1: y.toFixed(2),
+                x2: (x + size).toFixed(2),
+                y2: y.toFixed(2),
+                stroke: palette.main,
+                "stroke-width": 0.26
+              })
+            );
+            parent.appendChild(
+              createSvgEl("line", {
+                x1: x.toFixed(2),
+                y1: (y + size).toFixed(2),
+                x2: (x + size).toFixed(2),
+                y2: (y + size).toFixed(2),
+                stroke: palette.main,
+                "stroke-width": 0.26
+              })
+            );
+          }
+          return;
+        }
+
+        // Inner guides for 米字格 / 田字格 / 九宫格
+        if (state.gridType === "mi" || state.gridType === "tian") {
+          parent.appendChild(
+            createSvgEl("line", {
+              x1: midX.toFixed(2),
+              y1: y.toFixed(2),
+              x2: midX.toFixed(2),
+              y2: (y + size).toFixed(2),
+              stroke: palette.inner,
+              "stroke-width": 0.16,
+              "stroke-dasharray": "1.2 1.0"
+            })
+          );
+          parent.appendChild(
+            createSvgEl("line", {
+              x1: x.toFixed(2),
+              y1: midY.toFixed(2),
+              x2: (x + size).toFixed(2),
+              y2: midY.toFixed(2),
+              stroke: palette.inner,
+              "stroke-width": 0.16,
+              "stroke-dasharray": "1.2 1.0"
+            })
+          );
+        }
+
+        if (state.gridType === "mi") {
+          parent.appendChild(
+            createSvgEl("line", {
+              x1: x.toFixed(2),
+              y1: y.toFixed(2),
+              x2: (x + size).toFixed(2),
+              y2: (y + size).toFixed(2),
+              stroke: palette.inner,
+              "stroke-width": 0.14,
+              "stroke-dasharray": "1.2 1.1"
+            })
+          );
+          parent.appendChild(
+            createSvgEl("line", {
+              x1: (x + size).toFixed(2),
+              y1: y.toFixed(2),
+              x2: x.toFixed(2),
+              y2: (y + size).toFixed(2),
+              stroke: palette.inner,
+              "stroke-width": 0.14,
+              "stroke-dasharray": "1.2 1.1"
+            })
+          );
+        }
+
+        if (state.gridType === "jiu") {
+          for (const k of [1 / 3, 2 / 3]) {
+            const vx = x + size * k;
+            const hy = y + size * k;
+            parent.appendChild(
+              createSvgEl("line", {
+                x1: vx.toFixed(2),
+                y1: y.toFixed(2),
+                x2: vx.toFixed(2),
+                y2: (y + size).toFixed(2),
+                stroke: palette.inner,
+                "stroke-width": 0.16,
+                "stroke-dasharray": "1.2 1.0"
+              })
+            );
+            parent.appendChild(
+              createSvgEl("line", {
+                x1: x.toFixed(2),
+                y1: hy.toFixed(2),
+                x2: (x + size).toFixed(2),
+                y2: hy.toFixed(2),
+                stroke: palette.inner,
+                "stroke-width": 0.16,
+                "stroke-dasharray": "1.2 1.0"
+              })
+            );
+          }
+        }
+
+        // Outer solid square frame
+        parent.appendChild(
+          createSvgEl("rect", {
+            x: x.toFixed(2),
+            y: y.toFixed(2),
+            width: size.toFixed(2),
+            height: size.toFixed(2),
+            fill: "none",
+            stroke: palette.main,
+            "stroke-width": 0.3
+          })
+        );
+      }
+
+      // Convert paragraphs into logical lanes (columns in vertical mode, rows in horizontal mode)
+      function buildLanes(paragraphs, cellsPerLane) {
+        if (state.practiceMode === "blank") {
+          return [];
+        }
+
+        const lanes = [];
+
+        for (const para of paragraphs) {
+          let tokens = para;
+          if (state.practiceMode === "char_alt") {
+            tokens = [];
+            for (const ch of para) {
+              tokens.push(ch);
+              tokens.push("");
+            }
+          }
+
+          for (let i = 0; i < tokens.length; i += cellsPerLane) {
+            const slice = tokens.slice(i, i + cellsPerLane);
+            while (slice.length < cellsPerLane) slice.push("");
+            lanes.push({ cells: slice, isExemplar: true });
+            if (state.practiceMode === "alternate") {
+              lanes.push({ cells: new Array(cellsPerLane).fill(""), isExemplar: false });
+            }
+          }
+        }
+
+        return lanes;
+      }
+
+      function buildPageSvg(pageLanes, pageIndex, totalPages, paper, layout, palette, fontFamily, baselineShiftRatio) {
+        const svg = createSvgEl("svg", {
+          xmlns: SVG_NS,
+          width: `${paper.w}mm`,
+          height: `${paper.h}mm`,
+          viewBox: `0 0 ${paper.w} ${paper.h}`
+        });
+
+        svg.appendChild(
+          createSvgEl("rect", {
+            x: 0,
+            y: 0,
+            width: paper.w,
+            height: paper.h,
+            fill: "#ffffff"
+          })
+        );
+
+        const contentLeft = state.marginXMm;
+        const contentRight = paper.w - state.marginXMm;
+        const uiFont = "-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif";
+
+        // Header
+        if (state.showHeader) {
+          if (pageIndex === 0) {
+            const titleText = createSvgEl("text", {
+              x: contentLeft,
+              y: 20.2,
+              fill: palette.header,
+              "font-family": fontFamily,
+              "font-size": 7.8,
+              "letter-spacing": "0.6"
+            });
+            titleText.textContent = state.sheetTitle || "中文软笔字帖";
+            svg.appendChild(titleText);
+
+            const subText = createSvgEl("text", {
+              x: contentLeft,
+              y: 25.6,
+              fill: "#6b655e",
+              "font-family": uiFont,
+              "font-size": 2.75
+            });
+            subText.textContent = state.sheetSubtitle || "";
+            svg.appendChild(subText);
+
+            drawHeaderRightMeta(svg, contentRight, palette);
+
+            svg.appendChild(
+              createSvgEl("line", {
+                x1: contentLeft,
+                y1: 28.8,
+                x2: contentRight,
+                y2: 28.8,
+                stroke: palette.main,
+                "stroke-width": 0.28,
+                "stroke-opacity": 0.65
+              })
+            );
+          } else {
+            const running = createSvgEl("text", {
+              x: contentLeft,
+              y: 16,
+              fill: "#78716c",
+              "font-family": uiFont,
+              "font-size": 2.7
+            });
+            running.textContent = `${state.sheetTitle} · 第 ${pageIndex + 1} 页`;
+            svg.appendChild(running);
+
+            const rightParts = [];
+            if ((state.practiceDate || "").trim()) rightParts.push(state.practiceDate.trim());
+            if ((state.scribeName || "").trim()) rightParts.push(state.scribeName.trim());
+            if (rightParts.length > 0) {
+              const runRight = createSvgEl("text", {
+                x: contentRight,
+                y: 16,
+                fill: "#78716c",
+                "font-family": uiFont,
+                "font-size": 2.7,
+                "text-anchor": "end"
+              });
+              runRight.textContent = rightParts.join(" · ");
+              svg.appendChild(runRight);
+            }
+
+            svg.appendChild(
+              createSvgEl("line", {
+                x1: contentLeft,
+                y1: 18.6,
+                x2: contentRight,
+                y2: 18.6,
+                stroke: palette.inner,
+                "stroke-width": 0.22
+              })
+            );
+          }
+        }
+
+        const gridGroup = createSvgEl("g");
+        const { cellMm, laneGapMm, lanesCount, cellsPerLane, originX, originY, totalGridW, totalGridH } = layout;
+        const fontSizeMm = cellMm * (state.glyphRatioPct / 100);
+
+        // Classical double border frame for 乌丝栏
+        if (state.gridType === "wusi") {
+          gridGroup.appendChild(
+            createSvgEl("rect", {
+              x: originX.toFixed(2),
+              y: originY.toFixed(2),
+              width: totalGridW.toFixed(2),
+              height: totalGridH.toFixed(2),
+              fill: "none",
+              stroke: palette.main,
+              "stroke-width": 0.45
+            })
+          );
+          gridGroup.appendChild(
+            createSvgEl("rect", {
+              x: (originX - 1.3).toFixed(2),
+              y: (originY - 1.3).toFixed(2),
+              width: (totalGridW + 2.6).toFixed(2),
+              height: (totalGridH + 2.6).toFixed(2),
+              fill: "none",
+              stroke: palette.main,
+              "stroke-width": 0.22
+            })
+          );
+        }
+
+        for (let laneIdx = 0; laneIdx < lanesCount; laneIdx++) {
+          const lane = pageLanes[laneIdx] || { cells: [], isExemplar: false };
+
+          for (let cellIdx = 0; cellIdx < cellsPerLane; cellIdx++) {
+            let cxTopLeft, cyTopLeft;
+            if (state.direction === "vertical") {
+              // Vertical right-to-left: laneIdx 0 is the rightmost column!
+              const colFromLeft = lanesCount - 1 - laneIdx;
+              cxTopLeft = originX + colFromLeft * (cellMm + laneGapMm);
+              cyTopLeft = originY + cellIdx * cellMm;
+            } else {
+              // Horizontal left-to-right: laneIdx 0 is the top row
+              cxTopLeft = originX + cellIdx * cellMm;
+              cyTopLeft = originY + laneIdx * (cellMm + laneGapMm);
+            }
+
+            drawCellGrid(gridGroup, cxTopLeft, cyTopLeft, cellMm, palette);
+
+            // Subtle exemplar dot marker for alternate mode on lane start
+            if (state.practiceMode === "alternate" && lane.isExemplar && cellIdx === 0) {
+              const dotX = state.direction === "vertical" ? cxTopLeft + cellMm / 2 : cxTopLeft - 2.6;
+              const dotY = state.direction === "vertical" ? cyTopLeft - 2.2 : cyTopLeft + cellMm / 2;
+              gridGroup.appendChild(
+                createSvgEl("circle", {
+                  cx: dotX.toFixed(2),
+                  cy: dotY.toFixed(2),
+                  r: 0.65,
+                  fill: palette.main,
+                  "fill-opacity": 0.6
+                })
+              );
+            }
+
+            const ch = lane.cells[cellIdx];
+            if (ch) {
+              const centerX = cxTopLeft + cellMm / 2;
+              const centerY = cyTopLeft + cellMm / 2;
+              const isPunct = IS_PUNCT_CHAR.test(ch);
+              const effSize = isPunct ? fontSizeMm * 0.72 : fontSizeMm;
+              const baselineY = centerY + baselineShiftRatio * effSize + state.yOffsetMm;
+
+              const glyph = createSvgEl("text", {
+                x: centerX.toFixed(2),
+                y: baselineY.toFixed(2),
+                fill: palette.ink,
+                "fill-opacity": state.traceOpacity.toFixed(2),
+                "font-family": fontFamily,
+                "font-size": effSize.toFixed(2),
+                "text-anchor": "middle",
+                "dominant-baseline": "alphabetic"
+              });
+              glyph.textContent = ch;
+              gridGroup.appendChild(glyph);
+            }
+          }
+        }
+
+        svg.appendChild(gridGroup);
+
+        // Footer
+        if (state.showHeader) {
+          const footerY = paper.h - 9.5;
+          const styleName = state.practiceStyle === "large" ? "大楷临摹" : "小楷抄写";
+          const dirName = state.direction === "vertical" ? "竖排右起" : "横排左起";
+          const gridNames = { mi: "米字格", tian: "田字格", jiu: "九宫格", wusi: "乌丝栏" };
+
+          const leftFoot = createSvgEl("text", {
+            x: contentLeft,
+            y: footerY,
+            fill: "#8b857e",
+            "font-family": uiFont,
+            "font-size": 2.35
+          });
+          leftFoot.textContent = `墨苑 · ${getActiveScriptLabel()} · ${styleName}（${cellMm} mm） · ${dirName} · ${gridNames[state.gridType]}`;
+          svg.appendChild(leftFoot);
+
+          const rightFoot = createSvgEl("text", {
+            x: contentRight,
+            y: footerY,
+            fill: "#8b857e",
+            "font-family": uiFont,
+            "font-size": 2.35,
+            "text-anchor": "end"
+          });
+          rightFoot.textContent = `${pageIndex + 1} / ${totalPages}`;
+          svg.appendChild(rightFoot);
+        }
+
+        return svg;
+      }
+
+      function computePageLayout(paper, startY) {
+        const cellMm = state.practiceStyle === "large" ? 34 : 15;
+        const laneGapMm = state.gridType === "wusi" ? 0 : state.laneGapMm;
+        const marginBottom = 17.5;
+        const usableW = Math.max(40, paper.w - 2 * state.marginXMm);
+        const usableH = Math.max(40, paper.h - startY - marginBottom);
+
+        let rawLanes, cellsPerLane;
+        if (state.direction === "vertical") {
+          rawLanes = Math.max(1, Math.floor((usableW + laneGapMm) / (cellMm + laneGapMm)));
+          cellsPerLane = Math.max(1, Math.floor(usableH / cellMm));
+        } else {
+          rawLanes = Math.max(1, Math.floor((usableH + laneGapMm) / (cellMm + laneGapMm)));
+          cellsPerLane = Math.max(1, Math.floor(usableW / cellMm));
+        }
+
+        // Keep exemplar + blank column/row pairs atomic in alternate mode
+        const lanesCount = state.practiceMode === "alternate" && rawLanes >= 2
+          ? Math.floor(rawLanes / 2) * 2
+          : rawLanes;
+
+        // Keep character + blank square pairs atomic within each column/row in char_alt mode
+        if (state.practiceMode === "char_alt" && cellsPerLane >= 2) {
+          cellsPerLane = Math.floor(cellsPerLane / 2) * 2;
+        }
+
+        const totalGridW = state.direction === "vertical"
+          ? lanesCount * cellMm + Math.max(0, lanesCount - 1) * laneGapMm
+          : cellsPerLane * cellMm;
+        const totalGridH = state.direction === "vertical"
+          ? cellsPerLane * cellMm
+          : lanesCount * cellMm + Math.max(0, lanesCount - 1) * laneGapMm;
+
+        // Symmetrical centering inside printable box
+        const originX = state.marginXMm + (usableW - totalGridW) / 2;
+        const originY = startY + (usableH - totalGridH) / 2;
+
+        return {
+          cellMm,
+          laneGapMm,
+          lanesCount,
+          cellsPerLane,
+          originX,
+          originY,
+          totalGridW,
+          totalGridH
+        };
+      }
+
+      function renderAllPages() {
+        const paper = PAPERS[state.paperKey];
+        el.dynamicPageStyle.textContent = `@page { size: ${paper.w}mm ${paper.h}mm; margin: 0; }`;
+
+        const fontFamily = getActiveFontFamily();
+        const baselineShiftRatio = calibrateCjkBaselineShift(fontFamily);
+        updateSpecimenUI(fontFamily);
+
+        const startYPage1 = state.showHeader ? 34.5 : 17;
+        const startYNext = state.showHeader ? 23.5 : 17;
+
+        const layout1 = computePageLayout(paper, startYPage1);
+        const layoutNext = computePageLayout(paper, startYNext);
+
+        const paragraphs = parseParagraphs(state.text);
+        const totalChars = paragraphs.reduce((acc, p) => acc + p.length, 0);
+
+        // Use page 1 cell count per lane for consistent rhythm (in vertical mode cellsPerLane on page 2+ may be +1, so build per-page or uniform cellsPerLane)
+        // Using uniform cellsPerLane = layout1.cellsPerLane guarantees identical column rhythm across all pages of a scroll!
+        const uniformCellsPerLane = layout1.cellsPerLane;
+        layoutNext.cellsPerLane = uniformCellsPerLane;
+        if (state.direction === "vertical") {
+          layoutNext.totalGridH = uniformCellsPerLane * layoutNext.cellMm;
+          layoutNext.originY = startYNext + (paper.h - startYNext - 17.5 - layoutNext.totalGridH) / 2;
+        }
+
+        const allLanes = buildLanes(paragraphs, uniformCellsPerLane);
+        const pages = [];
+
+        if (state.practiceMode === "blank" || allLanes.length === 0) {
+          pages.push([]);
+        } else {
+          let cursor = 0;
+          while (cursor < allLanes.length) {
+            const cap = pages.length === 0 ? layout1.lanesCount : layoutNext.lanesCount;
+            pages.push(allLanes.slice(cursor, cursor + cap));
+            cursor += cap;
+          }
+        }
+
+        const palette = PALETTES[state.paletteKey];
+        el.pagesContainer.innerHTML = "";
+        const targetWidthPx = Math.round(paper.w * 3.7795 * state.zoom);
+
+        pages.forEach((pageLanes, idx) => {
+          const lay = idx === 0 ? layout1 : layoutNext;
+          const svg = buildPageSvg(pageLanes, idx, pages.length, paper, lay, palette, fontFamily, baselineShiftRatio);
+          const frame = document.createElement("div");
+          frame.className = "sheet-frame";
+          frame.style.width = `${targetWidthPx}px`;
+          frame.appendChild(svg);
+          el.pagesContainer.appendChild(frame);
+        });
+
+        const cellsPerPage = layout1.lanesCount * layout1.cellsPerLane;
+        const styleName = state.practiceStyle === "large" ? "大楷临摹" : "小楷抄写";
+        const dirName = state.direction === "vertical" ? "竖排右起" : "横排左起";
+        const gridNames = { mi: "米字格", tian: "田字格", jiu: "九宫格", wusi: "乌丝栏" };
+
+        el.textStats.textContent = `当前 ${totalChars} 字 · ${styleName}（${layout1.cellMm} mm） · 单页 ${cellsPerPage} 格 · 预计生成 ${pages.length} 页${paper.label}字帖`;
+        el.topbarSpec.textContent = `${styleName} · ${dirName.slice(0, 2)} · 共 ${pages.length} 页`;
+        el.previewMeta.textContent = `${paper.label}（${paper.w} × ${paper.h} mm） · ${styleName}（${layout1.cellMm} mm 方格） · ${dirName} · ${gridNames[state.gridType]} · 单页 ${cellsPerPage} 格 · 共 ${pages.length} 页`;
+        el.printSummary.textContent = `${paper.label}（${paper.w} × ${paper.h} mm） · ${styleName} · 共 ${pages.length} 页 · 单页 ${cellsPerPage} 格`;
+      }
+
+      function syncControlsFromState() {
+        el.categorySelect.value = state.category;
+        el.stripPunctToggle.checked = state.stripPunct;
+        el.textInput.value = state.text;
+        el.sheetTitleInput.value = state.sheetTitle;
+        el.sheetSubtitleInput.value = state.sheetSubtitle;
+        el.practiceDateInput.value = state.practiceDate;
+        el.scribeNameInput.value = state.scribeName;
+        el.paperSelect.value = state.paperKey;
+        el.marginInput.value = state.marginXMm;
+        el.marginVal.textContent = `${state.marginXMm} mm`;
+        el.traceOpacityInput.value = Math.round(state.traceOpacity * 100);
+        el.traceOpacityVal.textContent = `${Math.round(state.traceOpacity * 100)}%`;
+        el.showHeaderToggle.checked = state.showHeader;
+        el.showTintToggle.checked = state.showTint;
+        el.glyphRatioInput.value = state.glyphRatioPct;
+        el.glyphRatioVal.textContent = `${state.glyphRatioPct}%`;
+        el.yOffsetInput.value = state.yOffsetMm;
+        el.yOffsetVal.textContent = `${state.yOffsetMm.toFixed(1)} mm`;
+        el.laneGapInput.value = state.laneGapMm;
+        el.laneGapVal.textContent = `${state.laneGapMm.toFixed(1)} mm`;
+      }
+
+      // ============================================================
+      // 八大基本笔画起笔启蒙：矢量轮廓、慢放动画与 A4 可打印启蒙字帖
+      // ============================================================
+      const BASIC_STROKES = [
+        {
+          id: "heng",
+          name: "横",
+          yongName: "勒",
+          fullTitle: "横画 · 勒（长横）",
+          mnemonic: "斜切顿 · 微右上 · 顿回锋",
+          steps: [
+            ["① 起笔", "笔尖朝左上 45° 斜切轻按，压出微斜的起笔小肩"],
+            ["② 行笔", "略微提笔向右平推，微微向上倾斜 3°–5°（扛肩）"],
+            ["③ 收笔", "至末端向右下轻顿，再向左微回锋收圆"]
+          ],
+          shortSteps: ["① 45°斜切顿", "② 轻提微右上", "③ 顿笔向左回"],
+          tip: "秀丽笔要点：起笔别垂直戳纸，先轻轻斜压停半拍再走，横画才不会像火柴棍。",
+          examples: "一 三 王 正",
+          // Hand-sculpted楷书毛笔轮廓 (0..100 coordinate space)
+          silhouette:
+            "M 11 52 C 12 48, 16 46, 20 48 C 36 49, 64 47, 79 44 C 83 43, 88 45, 90 49 C 91 52, 87 55, 82 54 C 66 52, 37 54, 21 57 C 16 58, 11 56, 11 52 Z",
+          guidePath: "M 13 48 L 19 53 Q 51 50 82 48 L 87 51 L 78 51",
+          entryGuide: [9, 44, 21, 56],
+          startDot: [15, 51],
+          dots: [
+            { x: 18, y: 52, type: "press" },
+            { x: 52, y: 50, type: "lift" },
+            { x: 86, y: 50, type: "press" }
+          ],
+          keyframes: [
+            { t: 0.0, r: 2.2, phase: "① 起笔 · 45° 斜切落笔" },
+            { t: 0.16, r: 4.8, phase: "① 起笔 · 顿笔压出笔肩" },
+            { t: 0.3, r: 3.1, phase: "② 行笔 · 略提微右上平推" },
+            { t: 0.78, r: 3.2, phase: "② 行笔 · 平稳中锋行笔" },
+            { t: 0.9, r: 4.8, phase: "③ 收笔 · 右下顿笔蓄势" },
+            { t: 1.0, r: 2.4, phase: "③ 收笔 · 轻提向左回锋" }
+          ]
+        },
+        {
+          id: "shu",
+          name: "竖",
+          yongName: "努",
+          fullTitle: "竖画 · 努（垂露竖）",
+          mnemonic: "斜切按 · 垂直下 · 顿回提",
+          steps: [
+            ["① 起笔", "笔尖 45° 斜切重按，与横画起笔手势完全相同"],
+            ["② 行笔", "调整笔锋居中，沿着中竖线稳稳垂直向下拉"],
+            ["③ 收笔", "到末端微向右下轻顿，再顺势向上微提收成露珠状"]
+          ],
+          shortSteps: ["① 45°斜切按", "② 中锋垂直下", "③ 轻顿回提收"],
+          tip: "秀丽笔要点：运笔时眼睛盯着竖中线往下拉，手腕放松不僵硬，笔画最挺拔。",
+          examples: "十 中 正 干",
+          silhouette:
+            "M 44 16 C 46 12, 51 12, 55 16 C 57 18, 56 22, 55 26 C 54 44, 54 66, 55 81 C 55 86, 52 89, 48 88 C 45 87, 45 83, 46 79 C 47 64, 47 44, 46 25 C 45 21, 43 18, 44 16 Z",
+          guidePath: "M 45 14 L 51 19 L 50 83 L 48 86 L 50 77",
+          entryGuide: [41, 10, 53, 22],
+          startDot: [49, 17],
+          dots: [
+            { x: 50, y: 18, type: "press" },
+            { x: 50, y: 52, type: "lift" },
+            { x: 50, y: 84, type: "press" }
+          ],
+          keyframes: [
+            { t: 0.0, r: 2.2, phase: "① 起笔 · 45° 斜切入纸" },
+            { t: 0.16, r: 4.8, phase: "① 起笔 · 重按顿笔定形" },
+            { t: 0.3, r: 3.4, phase: "② 行笔 · 笔锋居中直下" },
+            { t: 0.8, r: 3.4, phase: "② 行笔 · 匀速挺拔下行" },
+            { t: 0.91, r: 4.6, phase: "③ 收笔 · 底端轻顿成露" },
+            { t: 1.0, r: 2.2, phase: "③ 收笔 · 微提回锋离纸" }
+          ]
+        },
+        {
+          id: "dian",
+          name: "点",
+          yongName: "侧",
+          fullTitle: "点画 · 侧（右点）",
+          mnemonic: "轻落笔 · 右下按 · 回收尖",
+          steps: [
+            ["① 起笔", "笔尖凌空轻落，顺势切入，起笔尖细自然"],
+            ["② 行笔", "向右下 45° 边走边逐渐加大按压力度，铺开笔腹"],
+            ["③ 收笔", "按出饱满水滴肚后稍顿，轻提笔尖向左上方回锋"]
+          ],
+          shortSteps: ["① 凌空轻落尖", "② 右下渐重按", "③ 轻提回锋收"],
+          tip: "秀丽笔要点：点不是原地“点个圆点”，而是短距离“由轻到重按出来的小水滴”。",
+          examples: "永 主 玉 文",
+          silhouette:
+            "M 36 27 C 40 25, 48 31, 56 41 C 63 50, 67 60, 64 68 C 61 74, 52 74, 47 68 C 43 62, 42 52, 39 42 C 37 35, 34 29, 36 27 Z",
+          guidePath: "M 37 28 Q 52 44 58 65 L 50 61",
+          entryGuide: [32, 23, 44, 35],
+          startDot: [38, 29],
+          dots: [
+            { x: 38, y: 29, type: "lift" },
+            { x: 58, y: 64, type: "press" }
+          ],
+          keyframes: [
+            { t: 0.0, r: 1.8, phase: "① 起笔 · 笔尖顺势轻落" },
+            { t: 0.35, r: 3.3, phase: "② 行笔 · 向右下边走边按" },
+            { t: 0.78, r: 5.4, phase: "② 行笔 · 重按铺出饱满笔腹" },
+            { t: 1.0, r: 2.3, phase: "③ 收笔 · 轻提向左上方回锋" }
+          ]
+        },
+        {
+          id: "pie",
+          name: "撇",
+          yongName: "掠",
+          fullTitle: "撇画 · 掠（长斜撇）",
+          mnemonic: "斜切顿 · 左下弧 · 渐提锋",
+          steps: [
+            ["① 起笔", "在右上方 45° 斜切重按顿笔，稳住起笔力度"],
+            ["② 行笔", "顺势向左下方带弧度行笔，边行进边慢慢抬笔减轻压力"],
+            ["③ 收笔", "力量送至笔尖末端自然出锋，切忌半路甩笔飘虚"]
+          ],
+          shortSteps: ["① 45°斜切顿", "② 左下带弧提", "③ 力送到尖出"],
+          tip: "秀丽笔要点：起笔最重、越往下越轻，像飞机起飞一样平滑离开纸面，撇尖最利落。",
+          examples: "人 大 月 友",
+          silhouette:
+            "M 62 16 C 65 13, 71 15, 73 20 C 74 23, 71 28, 68 34 C 60 51, 46 70, 26 84 C 22 87, 19 86, 21 83 C 39 67, 52 49, 59 31 C 61 25, 60 19, 62 16 Z",
+          guidePath: "M 64 16 L 68 22 Q 56 54 22 85",
+          entryGuide: [59, 11, 71, 23],
+          startDot: [67, 20],
+          dots: [
+            { x: 67, y: 20, type: "press" },
+            { x: 49, y: 54, type: "lift" },
+            { x: 23, y: 84, type: "lift" }
+          ],
+          keyframes: [
+            { t: 0.0, r: 2.3, phase: "① 起笔 · 右上 45° 斜切" },
+            { t: 0.18, r: 5.0, phase: "① 起笔 · 顿笔压稳起势" },
+            { t: 0.55, r: 3.3, phase: "② 行笔 · 向左下弧行渐提" },
+            { t: 0.88, r: 2.0, phase: "③ 收笔 · 提笔聚锋送至尖端" },
+            { t: 1.0, r: 1.2, phase: "③ 收笔 · 自然离纸出尖锋" }
+          ]
+        },
+        {
+          id: "na",
+          name: "捺",
+          yongName: "磔",
+          fullTitle: "捺画 · 磔（斜捺）",
+          mnemonic: "轻入笔 · 渐压重 · 平出脚",
+          steps: [
+            ["① 起笔", "左上顺锋轻落入纸，起笔轻盈不顿重疙瘩"],
+            ["② 行笔", "向右下微微下凹行笔，边走边由轻到重逐步压下笔头"],
+            ["③ 收笔", "至右下“捺脚”处最重停顿，随后改为水平向右渐提出尖"]
+          ],
+          shortSteps: ["① 顺锋轻入纸", "② 渐按至捺脚", "③ 停顿平出尖"],
+          tip: "秀丽笔要点：捺画与撇画节奏正好相反——由轻变重，到捺脚一定停一下再平拉出尖。",
+          examples: "天 木 人 之",
+          silhouette:
+            "M 20 24 C 23 22, 27 25, 31 30 C 42 44, 54 57, 68 66 C 75 70, 82 71, 89 72 C 91 73, 89 75, 84 76 C 75 78, 67 80, 61 76 C 50 67, 38 50, 26 33 C 22 28, 18 26, 20 24 Z",
+          guidePath: "M 22 25 Q 44 53 66 72 L 88 73",
+          entryGuide: [17, 20, 27, 30],
+          startDot: [22, 25],
+          dots: [
+            { x: 23, y: 26, type: "lift" },
+            { x: 66, y: 72, type: "press" },
+            { x: 87, y: 73, type: "lift" }
+          ],
+          keyframes: [
+            { t: 0.0, r: 1.6, phase: "① 起笔 · 左上轻盈顺锋入纸" },
+            { t: 0.38, r: 3.1, phase: "② 行笔 · 向右下边走边加压" },
+            { t: 0.72, r: 5.5, phase: "② 行笔 · 到达捺脚重按停顿" },
+            { t: 0.88, r: 3.2, phase: "③ 收笔 · 改为平向右渐提" },
+            { t: 1.0, r: 1.3, phase: "③ 收笔 · 利落拉出捺脚尖锋" }
+          ]
+        },
+        {
+          id: "zhe",
+          name: "折",
+          yongName: "横折",
+          fullTitle: "折画 · 横折（方折肩）",
+          mnemonic: "到角提 · 右下顿 · 折直下",
+          steps: [
+            ["① 起笔", "先按横画 45° 斜切起笔，略向上向右写横"],
+            ["② 转折", "到右上拐角处先微微上提，再向右下 45° 重顿压出方角"],
+            ["③ 行收", "顿稳后顺势转锋向下写竖，底端轻顿回提收笔"]
+          ],
+          shortSteps: ["① 横画斜切行", "② 到角提再顿", "③ 转锋直下行"],
+          tip: "秀丽笔要点：千万别直接绕个圆弯拐下来，“先微提、再右下顿一下”才会出现挺拔的折肩。",
+          examples: "口 日 国 见",
+          silhouette:
+            "M 17 28 C 18 24, 22 23, 26 24 C 42 25, 62 24, 75 21 C 79 20, 84 23, 85 27 C 86 30, 83 34, 82 38 C 80 54, 79 70, 78 82 C 77 86, 74 88, 71 86 C 69 84, 69 80, 70 76 C 72 62, 73 45, 74 31 C 59 31, 41 32, 25 33 C 20 33, 16 31, 17 28 Z",
+          guidePath: "M 18 25 L 22 29 L 76 26 L 80 23 L 78 30 L 74 83 L 72 76",
+          entryGuide: [74, 19, 86, 31],
+          startDot: [21, 28],
+          dots: [
+            { x: 21, y: 28, type: "press" },
+            { x: 79, y: 27, type: "press" },
+            { x: 74, y: 82, type: "press" }
+          ],
+          keyframes: [
+            { t: 0.0, r: 2.2, phase: "① 起笔 · 横画 45° 斜切" },
+            { t: 0.14, r: 4.5, phase: "① 起笔 · 轻顿后向右平推" },
+            { t: 0.44, r: 2.5, phase: "② 转折 · 到达拐角先微提" },
+            { t: 0.56, r: 5.2, phase: "② 转折 · 向右下 45° 重顿折肩" },
+            { t: 0.85, r: 3.4, phase: "③ 行收 · 顺势转锋向下写竖" },
+            { t: 1.0, r: 2.4, phase: "③ 行收 · 底端轻顿微回锋" }
+          ]
+        },
+        {
+          id: "gou",
+          name: "钩",
+          yongName: "趯",
+          fullTitle: "钩画 · 趯（竖钩）",
+          mnemonic: "先蓄力 · 轻顿停 · 左上挑",
+          steps: [
+            ["① 起笔", "45° 斜切顿笔起竖，中锋垂直稳健向下"],
+            ["② 蓄势", "至底部微微向左弯并停顿蓄力（像起跳前先下蹲）"],
+            ["③ 出钩", "顿稳后笔尖果断向左上方快速挑出，锋尖短锐有力"]
+          ],
+          shortSteps: ["① 竖画直下稳", "② 底部停顿蓄", "③ 左上果断挑"],
+          tip: "秀丽笔要点：出钩前必须停顿 0.3 秒蓄力再挑，钩才会短小精悍，不拖泥带水。",
+          examples: "永 小 水 东",
+          silhouette:
+            "M 52 15 C 54 11, 59 12, 62 16 C 64 19, 62 24, 62 29 C 61 48, 61 66, 60 80 C 60 86, 56 89, 51 87 C 46 84, 41 79, 34 73 C 32 71, 33 69, 36 70 C 43 73, 49 76, 53 77 C 54 63, 54 45, 53 26 C 53 21, 51 18, 52 15 Z",
+          guidePath: "M 53 14 L 58 19 L 57 80 L 54 84 L 35 71",
+          entryGuide: [49, 10, 61, 22],
+          startDot: [57, 18],
+          dots: [
+            { x: 57, y: 18, type: "press" },
+            { x: 55, y: 82, type: "press" },
+            { x: 36, y: 72, type: "lift" }
+          ],
+          keyframes: [
+            { t: 0.0, r: 2.2, phase: "① 起笔 · 45° 斜切落笔" },
+            { t: 0.16, r: 4.8, phase: "① 起笔 · 顿笔压稳下行" },
+            { t: 0.62, r: 3.4, phase: "② 蓄势 · 中锋垂直向下" },
+            { t: 0.78, r: 5.0, phase: "② 蓄势 · 底端微弯停顿蹲蓄" },
+            { t: 1.0, r: 1.4, phase: "③ 出钩 · 向左上果断挑出尖锋" }
+          ]
+        },
+        {
+          id: "ti",
+          name: "提",
+          yongName: "策",
+          fullTitle: "提画 · 策（挑画）",
+          mnemonic: "重切入 · 右上提 · 利落尖",
+          steps: [
+            ["① 起笔", "在左下位置 45° 斜切重按，压实起笔根部"],
+            ["② 行笔", "笔锋立即转向右上方果断上行，边走边逐渐提笔"],
+            ["③ 收笔", "行至末端干脆利落空中出锋，与下一笔自然呼应"]
+          ],
+          shortSteps: ["① 左下重切按", "② 右上渐提走", "③ 干脆空中锋"],
+          tip: "秀丽笔要点：提画要短促有力，起笔重、收笔轻快，是三点水、提手旁最提神的一笔。",
+          examples: "江 河 打 提",
+          silhouette:
+            "M 17 68 C 19 64, 24 64, 28 65 C 44 56, 62 44, 82 30 C 85 28, 87 30, 84 33 C 66 49, 46 64, 28 75 C 23 78, 16 74, 17 68 Z",
+          guidePath: "M 18 67 L 23 73 L 83 31",
+          entryGuide: [14, 63, 26, 75],
+          startDot: [22, 71],
+          dots: [
+            { x: 22, y: 71, type: "press" },
+            { x: 52, y: 52, type: "lift" },
+            { x: 82, y: 31, type: "lift" }
+          ],
+          keyframes: [
+            { t: 0.0, r: 2.4, phase: "① 起笔 · 左下 45° 斜切" },
+            { t: 0.22, r: 5.2, phase: "① 起笔 · 重按扎稳笔根" },
+            { t: 0.62, r: 3.0, phase: "② 行笔 · 向右上果断渐提" },
+            { t: 1.0, r: 1.2, phase: "③ 收笔 · 利落出锋空中收势" }
+          ]
+        }
+      ];
+
+      let activeStrokeId = "heng";
+      let animSpeed = 0.55;
+      let animRafId = null;
+
+      function stopStrokeAnimation() {
+        if (animRafId !== null) {
+          cancelAnimationFrame(animRafId);
+          animRafId = null;
+        }
+      }
+
+      function interpolateKeyframe(keyframes, t) {
+        if (t <= keyframes[0].t) return keyframes[0];
+        for (let i = 1; i < keyframes.length; i++) {
+          const prev = keyframes[i - 1];
+          const next = keyframes[i];
+          if (t <= next.t) {
+            const local = (t - prev.t) / Math.max(0.0001, next.t - prev.t);
+            return {
+              r: prev.r + (next.r - prev.r) * local,
+              phase: local < 0.5 ? prev.phase : next.phase
+            };
+          }
+        }
+        return keyframes[keyframes.length - 1];
+      }
+
+      function renderStrokeTabs() {
+        el.strokeTabs.innerHTML = "";
+        for (const s of BASIC_STROKES) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "stroke-tab";
+          btn.setAttribute("aria-pressed", String(s.id === activeStrokeId));
+          btn.innerHTML = `<span class="stroke-tab-main">${s.name}</span><span class="stroke-tab-sub">${s.yongName}</span>`;
+          btn.addEventListener("click", () => {
+            activeStrokeId = s.id;
+            renderStrokeTabs();
+            renderActiveStrokeStage();
+            startStrokeAnimation();
+          });
+          el.strokeTabs.appendChild(btn);
+        }
+      }
+
+      function drawNormalizedMiGrid(parent, palette) {
+        parent.appendChild(createSvgEl("rect", { x: 2, y: 2, width: 96, height: 96, fill: palette.tint }));
+        // Crosshair + diagonals
+        const dashed = { stroke: palette.inner, "stroke-width": 0.7, "stroke-dasharray": "3 2.5" };
+        parent.appendChild(createSvgEl("line", { x1: 50, y1: 2, x2: 50, y2: 98, ...dashed }));
+        parent.appendChild(createSvgEl("line", { x1: 2, y1: 50, x2: 98, y2: 50, ...dashed }));
+        parent.appendChild(createSvgEl("line", { x1: 2, y1: 2, x2: 98, y2: 98, ...dashed }));
+        parent.appendChild(createSvgEl("line", { x1: 98, y1: 2, x2: 2, y2: 98, ...dashed }));
+        parent.appendChild(createSvgEl("rect", { x: 2, y: 2, width: 96, height: 96, fill: "none", stroke: palette.main, "stroke-width": 1.2 }));
+      }
+
+      let activeAnimNodes = null;
+
+      function renderActiveStrokeStage() {
+        const stroke = BASIC_STROKES.find((s) => s.id === activeStrokeId) || BASIC_STROKES[0];
+        const palette = PALETTES[state.paletteKey];
+
+        el.strokeTitle.textContent = stroke.fullTitle;
+        el.strokeMnemonic.textContent = `口诀：${stroke.mnemonic}`;
+        el.strokeSteps.innerHTML = stroke.steps
+          .map(([tag, desc]) => `<li class="step-item"><span class="step-tag">${tag}</span><span>${desc}</span></li>`)
+          .join("");
+        el.strokeTip.textContent = stroke.tip;
+        el.strokeExamples.textContent = stroke.examples;
+        el.strokeExamples.style.fontFamily = getActiveFontFamily();
+
+        const svg = createSvgEl("svg", { viewBox: "0 0 100 100" });
+        const defs = createSvgEl("defs");
+
+        // Arrow marker for guide line
+        const marker = createSvgEl("marker", {
+          id: "stageArrow",
+          viewBox: "0 0 10 10",
+          refX: 7,
+          refY: 5,
+          markerWidth: 5,
+          markerHeight: 5,
+          orient: "auto"
+        });
+        marker.appendChild(createSvgEl("path", { d: "M 0 1.5 L 8.5 5 L 0 8.5 z", fill: "#b91c1c" }));
+        defs.appendChild(marker);
+
+        // Animated reveal mask using thick stroke over centerline
+        const mask = createSvgEl("mask", { id: "strokeRevealMask" });
+        const maskTrail = createSvgEl("path", {
+          d: stroke.guidePath,
+          fill: "none",
+          stroke: "#ffffff",
+          "stroke-width": 32,
+          "stroke-linecap": "round",
+          "stroke-linejoin": "round"
+        });
+        mask.appendChild(maskTrail);
+        defs.appendChild(mask);
+        svg.appendChild(defs);
+
+        drawNormalizedMiGrid(svg, palette);
+
+        // 45° oblique entry angle visual cue
+        const [ex1, ey1, ex2, ey2] = stroke.entryGuide;
+        svg.appendChild(
+          createSvgEl("line", {
+            x1: ex1,
+            y1: ey1,
+            x2: ex2,
+            y2: ey2,
+            stroke: "#d97706",
+            "stroke-width": 1.1,
+            "stroke-dasharray": "2 1.5"
+          })
+        );
+
+        // Ghost stroke silhouette underneath
+        svg.appendChild(
+          createSvgEl("path", {
+            d: stroke.silhouette,
+            fill: "#1c1917",
+            "fill-opacity": 0.14
+          })
+        );
+
+        // Live painted ink silhouette revealed as brush moves
+        svg.appendChild(
+          createSvgEl("path", {
+            d: stroke.silhouette,
+            fill: "#1c1917",
+            "fill-opacity": 0.88,
+            mask: "url(#strokeRevealMask)"
+          })
+        );
+
+        // Centerline trajectory with arrow
+        const guideEl = createSvgEl("path", {
+          d: stroke.guidePath,
+          fill: "none",
+          stroke: "#b91c1c",
+          "stroke-width": 1.25,
+          "stroke-linecap": "round",
+          "stroke-linejoin": "round",
+          "stroke-opacity": 0.82,
+          "marker-end": "url(#stageArrow)"
+        });
+        svg.appendChild(guideEl);
+
+        // Moving pressure brush tip indicator
+        const brushHalo = createSvgEl("circle", {
+          cx: stroke.startDot[0],
+          cy: stroke.startDot[1],
+          r: 6,
+          fill: "rgba(185, 28, 28, 0.22)"
+        });
+        const brushTip = createSvgEl("circle", {
+          cx: stroke.startDot[0],
+          cy: stroke.startDot[1],
+          r: 3.5,
+          fill: "#b91c1c",
+          stroke: "#ffffff",
+          "stroke-width": 1.1
+        });
+        svg.appendChild(brushHalo);
+        svg.appendChild(brushTip);
+
+        el.strokeCanvasWrap.innerHTML = "";
+        el.strokeCanvasWrap.appendChild(svg);
+
+        activeAnimNodes = { stroke, guideEl, maskTrail, brushTip, brushHalo };
+      }
+
+      function startStrokeAnimation() {
+        stopStrokeAnimation();
+        if (!activeAnimNodes) return;
+        const { stroke, guideEl, maskTrail, brushTip, brushHalo } = activeAnimNodes;
+        const totalLen = guideEl.getTotalLength();
+        maskTrail.setAttribute("stroke-dasharray", `${totalLen} ${totalLen + 40}`);
+        maskTrail.setAttribute("stroke-dashoffset", String(totalLen));
+
+        const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (prefersReduced) {
+          maskTrail.setAttribute("stroke-dashoffset", "0");
+          const endPt = guideEl.getPointAtLength(totalLen);
+          brushTip.setAttribute("cx", endPt.x.toFixed(2));
+          brushTip.setAttribute("cy", endPt.y.toFixed(2));
+          brushHalo.setAttribute("cx", endPt.x.toFixed(2));
+          brushHalo.setAttribute("cy", endPt.y.toFixed(2));
+          el.phaseReadout.textContent = stroke.keyframes[0].phase;
+          return;
+        }
+
+        const drawDurationMs = 2400 / animSpeed;
+        const pauseMs = 1100;
+        const cycleMs = drawDurationMs + pauseMs;
+        let startTs = null;
+
+        function tick(ts) {
+          if (state.activeTab !== "primer") {
+            animRafId = null;
+            return;
+          }
+          if (startTs === null) startTs = ts;
+          const elapsed = (ts - startTs) % cycleMs;
+          const progress = Math.min(1, elapsed / drawDurationMs);
+          // Smooth gentle ease in-out for natural brush cadence
+          const eased = progress < 0.5
+            ? 2 * progress * progress
+            : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+
+          const dist = totalLen * eased;
+          const pt = guideEl.getPointAtLength(dist);
+          const kf = interpolateKeyframe(stroke.keyframes, eased);
+
+          maskTrail.setAttribute("stroke-dashoffset", (totalLen - dist).toFixed(2));
+          brushTip.setAttribute("cx", pt.x.toFixed(2));
+          brushTip.setAttribute("cy", pt.y.toFixed(2));
+          brushTip.setAttribute("r", kf.r.toFixed(2));
+          brushHalo.setAttribute("cx", pt.x.toFixed(2));
+          brushHalo.setAttribute("cy", pt.y.toFixed(2));
+          brushHalo.setAttribute("r", (kf.r * 1.85).toFixed(2));
+          el.phaseReadout.textContent = kf.phase;
+
+          animRafId = requestAnimationFrame(tick);
+        }
+
+        animRafId = requestAnimationFrame(tick);
+      }
+
+      // Build 1-page A4 vector printable primer sheet (all 8 strokes + diagrams + mnemonics + 4 progressive cells)
+      function buildPrimerA4Svg() {
+        const W = 210;
+        const H = 297;
+        const marginX = 16;
+        const contentRight = W - marginX;
+        const palette = PALETTES[state.paletteKey];
+        const uiFont = "-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif";
+        const brushFont = getActiveFontFamily();
+
+        const svg = createSvgEl("svg", {
+          xmlns: SVG_NS,
+          width: `${W}mm`,
+          height: `${H}mm`,
+          viewBox: `0 0 ${W} ${H}`
+        });
+
+        svg.appendChild(createSvgEl("rect", { x: 0, y: 0, width: W, height: H, fill: "#ffffff" }));
+
+        const defs = createSvgEl("defs");
+        const arrow = createSvgEl("marker", {
+          id: "printStrokeArrow",
+          viewBox: "0 0 10 10",
+          refX: 7,
+          refY: 5,
+          markerWidth: 4.2,
+          markerHeight: 4.2,
+          orient: "auto"
+        });
+        arrow.appendChild(createSvgEl("path", { d: "M 0 1.5 L 8.5 5 L 0 8.5 z", fill: "#b91c1c" }));
+        defs.appendChild(arrow);
+        svg.appendChild(defs);
+
+        // Header
+        const title = createSvgEl("text", {
+          x: marginX,
+          y: 19.8,
+          fill: palette.header,
+          "font-family": brushFont,
+          "font-size": 7.6,
+          "letter-spacing": "0.5"
+        });
+        title.textContent = "软笔八大基本笔画 · 起笔启蒙字帖";
+        svg.appendChild(title);
+
+        const sub = createSvgEl("text", {
+          x: marginX,
+          y: 25.4,
+          fill: "#6b655e",
+          "font-family": uiFont,
+          "font-size": 2.7
+        });
+        sub.textContent = "起笔 45° 斜切顿笔 · 行笔轻重提按 · 收笔回锋出锋（秀丽笔 / 小楷毛笔通用）";
+        svg.appendChild(sub);
+
+        drawHeaderRightMeta(svg, contentRight, palette);
+
+        svg.appendChild(
+          createSvgEl("line", {
+            x1: marginX,
+            y1: 28.6,
+            x2: contentRight,
+            y2: 28.6,
+            stroke: palette.main,
+            "stroke-width": 0.28,
+            "stroke-opacity": 0.65
+          })
+        );
+
+        // 8 rows: each 25mm square height, row pitch 30.2mm (starts at y=33.2 -> ends at y=270)
+        const cellMm = 25;
+        const rowPitch = 30.2;
+        const startY = 33.4;
+        const diagX = marginX;
+        const textX = marginX + cellMm + 3.4; // mnemonic column width ~ 31mm
+        const practiceStartX = marginX + 66.5; // 4 cells * 25mm + 3 * 3.8mm = 111.4mm -> right = 193.9mm (~16mm right margin!)
+        const cellGap = 3.8;
+
+        const drawMiniMiCell = (g, x, y, size) => {
+          if (state.showTint) {
+            g.appendChild(createSvgEl("rect", { x, y, width: size, height: size, fill: palette.tint }));
+          }
+          const mX = x + size / 2;
+          const mY = y + size / 2;
+          const dStyle = { stroke: palette.inner, "stroke-width": 0.16, "stroke-dasharray": "1.2 1.0" };
+          g.appendChild(createSvgEl("line", { x1: mX, y1: y, x2: mX, y2: y + size, ...dStyle }));
+          g.appendChild(createSvgEl("line", { x1: x, y1: mY, x2: x + size, y2: mY, ...dStyle }));
+          g.appendChild(createSvgEl("line", { x1: x, y1: y, x2: x + size, y2: y + size, ...dStyle }));
+          g.appendChild(createSvgEl("line", { x1: x + size, y1: y, x2: x, y2: y + size, ...dStyle }));
+          g.appendChild(createSvgEl("rect", { x, y, width: size, height: size, fill: "none", stroke: palette.main, "stroke-width": 0.3 }));
+        };
+
+        BASIC_STROKES.forEach((stroke, idx) => {
+          const y = startY + idx * rowPitch;
+          const rowG = createSvgEl("g");
+          const scale = cellMm / 100;
+
+          // 1. Diagram cell (leftmost)
+          drawMiniMiCell(rowG, diagX, y, cellMm);
+          const diagInner = createSvgEl("g", { transform: `translate(${diagX}, ${y}) scale(${scale})` });
+
+          // 45° entry cue
+          const [ex1, ey1, ex2, ey2] = stroke.entryGuide;
+          diagInner.appendChild(
+            createSvgEl("line", {
+              x1: ex1,
+              y1: ey1,
+              x2: ex2,
+              y2: ey2,
+              stroke: "#d97706",
+              "stroke-width": 1.4,
+              "stroke-dasharray": "2.4 1.8"
+            })
+          );
+
+          // Stroke silhouette
+          diagInner.appendChild(
+            createSvgEl("path", {
+              d: stroke.silhouette,
+              fill: palette.ink,
+              "fill-opacity": 0.28
+            })
+          );
+
+          // Red trajectory arrow
+          diagInner.appendChild(
+            createSvgEl("path", {
+              d: stroke.guidePath,
+              fill: "none",
+              stroke: "#b91c1c",
+              "stroke-width": 1.6,
+              "stroke-linecap": "round",
+              "stroke-linejoin": "round",
+              "marker-end": "url(#printStrokeArrow)"
+            })
+          );
+
+          // Pressure rhythm dots (● heavy press, ○ light lift)
+          for (const dot of stroke.dots) {
+            if (dot.type === "press") {
+              diagInner.appendChild(createSvgEl("circle", { cx: dot.x, cy: dot.y, r: 2.9, fill: "#b91c1c" }));
+            } else {
+              diagInner.appendChild(
+                createSvgEl("circle", {
+                  cx: dot.x,
+                  cy: dot.y,
+                  r: 2.6,
+                  fill: "#ffffff",
+                  stroke: "#b91c1c",
+                  "stroke-width": 1.3
+                })
+              );
+            }
+          }
+          rowG.appendChild(diagInner);
+
+          // 2. Stroke Name + 3-line Action Steps
+          const nameLabel = createSvgEl("text", {
+            x: textX,
+            y: y + 5.6,
+            fill: palette.header,
+            "font-family": brushFont,
+            "font-size": 5.2
+          });
+          nameLabel.textContent = `${stroke.name} · ${stroke.yongName}`;
+          rowG.appendChild(nameLabel);
+
+          stroke.shortSteps.forEach((stepStr, sIdx) => {
+            const st = createSvgEl("text", {
+              x: textX,
+              y: y + 11.2 + sIdx * 4.5,
+              fill: "#57534e",
+              "font-family": uiFont,
+              "font-size": 2.55
+            });
+            st.textContent = stepStr;
+            rowG.appendChild(st);
+          });
+
+          const exLabel = createSvgEl("text", {
+            x: textX,
+            y: y + 24.4,
+            fill: "#8b857e",
+            "font-family": brushFont,
+            "font-size": 2.8,
+            "letter-spacing": "0.5"
+          });
+          exLabel.textContent = `例：${stroke.examples}`;
+          rowG.appendChild(exLabel);
+
+          // 3. Four Progressive Practice Cells:
+          //    [0] Trace + red start anchor  [1] Clean trace  [2] Red start anchor only  [3] Pure blank
+          for (let c = 0; c < 4; c++) {
+            const cx = practiceStartX + c * (cellMm + cellGap);
+            drawMiniMiCell(rowG, cx, y, cellMm);
+
+            if (c === 0 || c === 1) {
+              const inner = createSvgEl("g", { transform: `translate(${cx}, ${y}) scale(${scale})` });
+              inner.appendChild(
+                createSvgEl("path", {
+                  d: stroke.silhouette,
+                  fill: palette.ink,
+                  "fill-opacity": state.traceOpacity.toFixed(2)
+                })
+              );
+              rowG.appendChild(inner);
+            }
+
+            if (c === 0 || c === 2) {
+              const sx = cx + stroke.startDot[0] * scale;
+              const sy = y + stroke.startDot[1] * scale;
+              rowG.appendChild(
+                createSvgEl("circle", {
+                  cx: sx.toFixed(2),
+                  cy: sy.toFixed(2),
+                  r: 0.72,
+                  fill: "#b91c1c",
+                  "fill-opacity": 0.75
+                })
+              );
+            }
+          }
+
+          svg.appendChild(rowG);
+        });
+
+        // Legend & footer
+        const legendY = H - 15.2;
+        svg.appendChild(
+          createSvgEl("line", {
+            x1: marginX,
+            y1: legendY - 4.2,
+            x2: contentRight,
+            y2: legendY - 4.2,
+            stroke: palette.inner,
+            "stroke-width": 0.22
+          })
+        );
+
+        const legend = createSvgEl("text", {
+          x: marginX,
+          y: legendY,
+          fill: "#6b655e",
+          "font-family": uiFont,
+          "font-size": 2.45
+        });
+        legend.textContent = "图例说明：  ● 重按顿笔    ○ 轻提行笔    红色箭头 = 笔尖行进轨迹    橙色虚线 = 45° 斜切起笔角度    练习顺序：起笔点描红 → 纯描红 → 起笔点临写 → 空白独立写";
+        svg.appendChild(legend);
+
+        const foot = createSvgEl("text", {
+          x: marginX,
+          y: H - 9.2,
+          fill: "#8b857e",
+          "font-family": uiFont,
+          "font-size": 2.3
+        });
+        foot.textContent = "墨苑 · 软笔八大基本笔画起笔启蒙页 · 25 mm 标准米字格";
+        svg.appendChild(foot);
+
+        const pageNo = createSvgEl("text", {
+          x: contentRight,
+          y: H - 9.2,
+          fill: "#8b857e",
+          "font-family": uiFont,
+          "font-size": 2.3,
+          "text-anchor": "end"
+        });
+        pageNo.textContent = "1 / 1";
+        svg.appendChild(pageNo);
+
+        return svg;
+      }
+
+      function renderPrimerSheet() {
+        const svg = buildPrimerA4Svg();
+        el.primerSheetContainer.innerHTML = "";
+        const frame = document.createElement("div");
+        frame.className = "sheet-frame";
+        frame.style.width = `${Math.round(210 * 3.7795 * state.zoom)}px`;
+        frame.appendChild(svg);
+        el.primerSheetContainer.appendChild(frame);
+      }
+
+      // Tabs
+      el.tabs.primer.addEventListener("click", () => switchTab("primer"));
+      el.tabs.input.addEventListener("click", () => switchTab("input"));
+      el.tabs.preview.addEventListener("click", () => switchTab("preview"));
+      el.tabs.print.addEventListener("click", () => switchTab("print"));
+      el.btnGoPreview.addEventListener("click", () => switchTab("preview"));
+
+      el.btnReplayStroke.addEventListener("click", () => startStrokeAnimation());
+      document.querySelectorAll('input[name="animSpeed"]').forEach((r) => {
+        r.addEventListener("change", () => {
+          if (r.checked) {
+            animSpeed = Number(r.value);
+            startStrokeAnimation();
+          }
+        });
+      });
+
+      el.btnPrintPrimer.addEventListener("click", () => {
+        document.body.classList.add("print-primer");
+        el.dynamicPageStyle.textContent = "@page { size: 210mm 297mm; margin: 0; }";
+        window.print();
+      });
+
+      el.btnDownloadPrimerSvg.addEventListener("click", () => {
+        const svg = el.primerSheetContainer.querySelector("svg");
+        if (!svg) return;
+        const serializer = new XMLSerializer();
+        const source = '<?xml version="1.0" encoding="UTF-8"?>\n' + serializer.serializeToString(svg);
+        const blob = new Blob([source], { type: "image/svg+xml;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "moyuan-8-basic-strokes-primer.svg";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
+      // Input bindings
+      el.categorySelect.addEventListener("change", () => {
+        state.category = el.categorySelect.value;
+        if (state.category === "custom") {
+          el.piecePicker.classList.add("is-hidden");
+        } else {
+          state.pieceId = LIBRARY[state.category][0].id;
+          populatePieces(state.category);
+        }
+        syncControlsFromState();
+        renderAllPages();
+      });
+
+      el.pieceSelect.addEventListener("change", () => {
+        state.pieceId = el.pieceSelect.value;
+        populatePieces(state.category);
+        syncControlsFromState();
+        renderAllPages();
+      });
+
+      el.stripPunctToggle.addEventListener("change", () => {
+        state.stripPunct = el.stripPunctToggle.checked;
+        renderAllPages();
+      });
+
+      el.textInput.addEventListener("input", () => {
+        state.text = el.textInput.value;
+        state.category = "custom";
+        el.categorySelect.value = "custom";
+        el.piecePicker.classList.add("is-hidden");
+        renderAllPages();
+      });
+
+      el.btnClearText.addEventListener("click", () => {
+        state.text = "";
+        state.category = "custom";
+        el.categorySelect.value = "custom";
+        el.piecePicker.classList.add("is-hidden");
+        el.textInput.value = "";
+        el.textInput.focus();
+        renderAllPages();
+      });
+
+      el.sheetTitleInput.addEventListener("input", () => {
+        state.sheetTitle = el.sheetTitleInput.value;
+        renderAllPages();
+      });
+
+      el.sheetSubtitleInput.addEventListener("input", () => {
+        state.sheetSubtitle = el.sheetSubtitleInput.value;
+        renderAllPages();
+      });
+
+      el.practiceDateInput.addEventListener("input", () => {
+        state.practiceDate = el.practiceDateInput.value;
+        renderAllPages();
+      });
+
+      el.scribeNameInput.addEventListener("input", () => {
+        state.scribeName = el.scribeNameInput.value;
+        renderAllPages();
+      });
+
+      el.scriptSelect.addEventListener("change", () => {
+        state.scriptKey = el.scriptSelect.value;
+        renderAllPages();
+      });
+
+      el.customFontInput.addEventListener("change", async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const buf = await file.arrayBuffer();
+          const cleanName = file.name.replace(/\.[^.]+$/, "");
+          const fontFace = new FontFace(cleanName, buf);
+          await fontFace.load();
+          document.fonts.add(fontFace);
+          state.customFontName = cleanName;
+          state.scriptKey = "custom";
+
+          let opt = el.scriptSelect.querySelector('option[value="custom"]');
+          if (!opt) {
+            opt = document.createElement("option");
+            opt.value = "custom";
+            el.scriptSelect.appendChild(opt);
+          }
+          opt.textContent = `本地导入 · ${cleanName}`;
+          el.scriptSelect.value = "custom";
+          el.customFontLabel.textContent = `已导入：${file.name}`;
+          renderAllPages();
+        } catch (err) {
+          el.specimenNote.textContent = `字体加载失败：${err.message}`;
+        }
+      });
+
+      // Preview controls
+      document.querySelectorAll('input[name="practiceStyle"]').forEach((r) => {
+        r.addEventListener("change", () => {
+          if (r.checked) {
+            state.practiceStyle = r.value;
+            applyPracticeStyleDefaults();
+            syncControlsFromState();
+            renderAllPages();
+          }
+        });
+      });
+
+      document.querySelectorAll('input[name="direction"]').forEach((r) => {
+        r.addEventListener("change", () => {
+          if (r.checked) {
+            state.direction = r.value;
+            renderAllPages();
+          }
+        });
+      });
+
+      document.querySelectorAll('input[name="gridType"]').forEach((r) => {
+        r.addEventListener("change", () => {
+          if (r.checked) {
+            state.gridType = r.value;
+            if (state.gridType === "wusi") {
+              state.laneGapMm = 0;
+            } else if (state.laneGapMm === 0) {
+              state.laneGapMm = state.practiceStyle === "large" ? 4.0 : 2.5;
+            }
+            syncControlsFromState();
+            renderAllPages();
+          }
+        });
+      });
+
+      document.querySelectorAll('input[name="practiceMode"]').forEach((r) => {
+        r.addEventListener("change", () => {
+          if (r.checked) {
+            state.practiceMode = r.value;
+            renderAllPages();
+          }
+        });
+      });
+
+      document.querySelectorAll('input[name="zoomLevel"]').forEach((r) => {
+        r.addEventListener("change", () => {
+          if (r.checked) {
+            state.zoom = Number(r.value);
+            renderAllPages();
+          }
+        });
+      });
+
+      // Print settings controls
+      el.paperSelect.addEventListener("change", () => {
+        state.paperKey = el.paperSelect.value;
+        renderAllPages();
+      });
+
+      el.marginInput.addEventListener("input", () => {
+        state.marginXMm = Number(el.marginInput.value);
+        el.marginVal.textContent = `${state.marginXMm} mm`;
+        renderAllPages();
+      });
+
+      document.querySelectorAll('input[name="gridPalette"]').forEach((r) => {
+        r.addEventListener("change", () => {
+          if (r.checked) {
+            state.paletteKey = r.value;
+            renderAllPages();
+          }
+        });
+      });
+
+      el.traceOpacityInput.addEventListener("input", () => {
+        const pct = Number(el.traceOpacityInput.value);
+        state.traceOpacity = pct / 100;
+        el.traceOpacityVal.textContent = `${pct}%`;
+        renderAllPages();
+      });
+
+      el.showHeaderToggle.addEventListener("change", () => {
+        state.showHeader = el.showHeaderToggle.checked;
+        renderAllPages();
+      });
+
+      el.showTintToggle.addEventListener("change", () => {
+        state.showTint = el.showTintToggle.checked;
+        renderAllPages();
+      });
+
+      el.glyphRatioInput.addEventListener("input", () => {
+        state.glyphRatioPct = Number(el.glyphRatioInput.value);
+        el.glyphRatioVal.textContent = `${state.glyphRatioPct}%`;
+        renderAllPages();
+      });
+
+      el.yOffsetInput.addEventListener("input", () => {
+        state.yOffsetMm = Number(el.yOffsetInput.value);
+        el.yOffsetVal.textContent = `${state.yOffsetMm.toFixed(1)} mm`;
+        renderAllPages();
+      });
+
+      el.laneGapInput.addEventListener("input", () => {
+        state.laneGapMm = Number(el.laneGapInput.value);
+        el.laneGapVal.textContent = `${state.laneGapMm.toFixed(1)} mm`;
+        renderAllPages();
+      });
+
+      el.btnPreviewPrint.addEventListener("click", () => window.print());
+      el.btnPrintNow.addEventListener("click", () => window.print());
+
+      el.btnDownloadSvg.addEventListener("click", () => {
+        const svgs = el.pagesContainer.querySelectorAll("svg");
+        const slug = (state.sheetTitle || "moyuan-sheet").replace(/[\s/\\:*?"<>|]+/g, "-");
+        svgs.forEach((svg, idx) => {
+          const serializer = new XMLSerializer();
+          const source = '<?xml version="1.0" encoding="UTF-8"?>\n' + serializer.serializeToString(svg);
+          const blob = new Blob([source], { type: "image/svg+xml;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = svgs.length > 1 ? `${slug}-p${idx + 1}.svg` : `${slug}.svg`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        });
+      });
+
+      // Init
+      populatePieces("classical");
+      renderStrokeTabs();
+      renderActiveStrokeStage();
+      renderPrimerSheet();
+
+      // Hash shortcuts for QA (#primer | #input | #preview | #preview-wusi-psalm | #preview-large | #print)
+      const h = (window.location.hash || "").replace("#", "");
+      if (h === "primer") {
+        switchTab("primer");
+      } else if (h === "preview-wusi-psalm") {
+        state.category = "bible";
+        state.pieceId = "psalm23";
+        populatePieces("bible");
+        state.gridType = "wusi";
+        state.scriptKey = "xingkai";
+        state.scribeName = "Howard";
+        document.getElementById("gridWusi").checked = true;
+        el.scriptSelect.value = "xingkai";
+        switchTab("preview");
+      } else if (h === "preview-large") {
+        state.category = "yong";
+        state.pieceId = "yong_eight";
+        populatePieces("yong");
+        state.practiceStyle = "large";
+        state.practiceMode = "char_alt";
+        applyPracticeStyleDefaults();
+        document.getElementById("styleLarge").checked = true;
+        document.getElementById("modeCharAlt").checked = true;
+        switchTab("preview");
+      } else if (h === "preview" || h === "print" || h === "input") {
+        switchTab(h);
+      }
+
+      syncControlsFromState();
+      renderAllPages();
+    })();
+  </script>
+</body>
+</html>
